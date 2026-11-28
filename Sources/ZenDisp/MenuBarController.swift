@@ -75,14 +75,14 @@ public final class MenuBarController: NSObject, NSMenuDelegate {
         }
         presetParent.submenu = presetSub
         
-        let groups = PresetManager.shared.layoutGroups
-        if !groups.isEmpty {
-            let groupParent = addItem(menu, title: "Layout Groups", action: nil)
-            let groupMenu = NSMenu()
-            for group in groups {
-                addItem(groupMenu, title: "Launch \(group.name) (\(group.presets.count) screens)", action: #selector(launchGroupAction(_:)), obj: group)
+        let templates = PresetManager.shared.splitTemplates
+        if !templates.isEmpty {
+            let templateParent = addItem(menu, title: "Split Screen Templates", action: nil)
+            let templateMenu = NSMenu()
+            for t in templates {
+                addItem(templateMenu, title: "Launch \(t.name) (\(t.subtitle))", action: #selector(launchTemplateAction(_:)), obj: t)
             }
-            groupParent.submenu = groupMenu
+            templateParent.submenu = templateMenu
         }
         
         menu.addItem(NSMenuItem.separator())
@@ -127,9 +127,9 @@ public final class MenuBarController: NSObject, NSMenuDelegate {
         }
     }
     
-    @objc private func launchGroupAction(_ sender: NSMenuItem) {
-        if let group = sender.representedObject as? LayoutGroup {
-            VirtualDisplayManager.shared.launchGroup(group)
+    @objc private func launchTemplateAction(_ sender: NSMenuItem) {
+        if let template = sender.representedObject as? SplitTemplate {
+            PresetManager.shared.launchSplitTemplate(template)
         }
     }
     

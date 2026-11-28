@@ -56,7 +56,7 @@ public final class MenuPopoverController: NSObject, NSPopoverDelegate {
     
     private func updatePopoverSize() {
         let activeCount = VirtualDisplayManager.shared.activeCount
-        let groupCount = PresetManager.shared.layoutGroups.count
+        let groupCount = PresetManager.shared.splitTemplates.count
         let h = 210 + CGFloat(activeCount * 84) + CGFloat(groupCount * 42)
         let finalH = min(max(h, 300), 540)
         popover.contentSize = NSSize(width: 340, height: finalH)
@@ -65,20 +65,20 @@ public final class MenuPopoverController: NSObject, NSPopoverDelegate {
     public func promptSaveLayout() {
         popover.performClose(nil)
         let alert = NSAlert()
-        alert.messageText = "Save Workspace Layout"
-        alert.informativeText = "Enter a name for this multi-display preset:"
+        alert.messageText = "Save Split Screen Template"
+        alert.informativeText = "Enter a name for this custom split layout:"
         alert.alertStyle = .informational
         alert.addButton(withTitle: "Save")
         alert.addButton(withTitle: "Cancel")
         let input = NSTextField(frame: NSRect(x: 0, y: 0, width: 280, height: 24))
-        input.stringValue = "Workspace Layout \(PresetManager.shared.layoutGroups.count + 1)"
+        input.stringValue = "Split Layout \(PresetManager.shared.splitTemplates.count + 1)"
         alert.accessoryView = input
         alert.window.initialFirstResponder = input
         
         NSApp.activate(ignoringOtherApps: true)
         if alert.runModal() == .alertFirstButtonReturn {
             let name = input.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)
-            if !name.isEmpty { PresetManager.shared.saveCurrentLayout(name: name) }
+            if !name.isEmpty { PresetManager.shared.saveCurrentSplitTemplate(name: name) }
         }
     }
 }

@@ -48,18 +48,27 @@ public final class NavigationTabView: NSView {
 
         let c4 = makeNavCard(
             y: 278,
-            iconName: "xmark.circle",
-            title: "Exit Full Screen & Dismiss HUD",
-            sub: "Escape exits full screen; Option + D toggles HUD overlay",
-            badge: "⎋  /  ⌥  D"
+            iconName: "rectangle.split.2x1",
+            title: "Split Active Tile (Tiled Studio)",
+            sub: "Splits active focused tile into 2 separate screens",
+            badge: "\(TileKeybindSettings.splitVerticalLabel) / \(TileKeybindSettings.splitHorizontalLabel)"
         )
         addSubview(c4)
         
+        let c5 = makeNavCard(
+            y: 360,
+            iconName: "xmark.square",
+            title: "Close Active Tile (Merge)",
+            sub: "Closes focused tile and expands sibling to fill pane",
+            badge: TileKeybindSettings.closeTileLabel
+        )
+        addSubview(c5)
+
         let secBtn = NSButton(title: "Open Screen Recording Permissions...", target: self, action: #selector(openSecuritySettings))
         secBtn.bezelStyle = .rounded
         secBtn.image = NSImage(systemSymbolName: "lock.shield", accessibilityDescription: nil)
         secBtn.imagePosition = .imageLeading
-        secBtn.frame = NSRect(x: 10, y: 360, width: 300, height: 32)
+        secBtn.frame = NSRect(x: 10, y: 442, width: 300, height: 32)
         addSubview(secBtn)
     }
     

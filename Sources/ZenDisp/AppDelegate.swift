@@ -10,6 +10,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
     public func applicationDidFinishLaunching(_ notification: Notification) {
         setupStatusItem()
         setupPanicHotkey()
+        GlobalHotkeyManager.shared.start()
     }
 
     public func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
@@ -83,6 +84,21 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
                 DispatchQueue.main.async { CursorRouter.shared.warpToCenter(of: targetID) }
                 return true
             }
+        }
+        // Split Tile Vertical: Control + Option + V (default keyCode 9)
+        if flags == [.control, .option] && key == TileKeybindSettings.splitVerticalKeyCode {
+            DispatchQueue.main.async { _ = StreamWindowManager.shared.splitActiveTiledScreen(orientation: .vertical) }
+            return true
+        }
+        // Split Tile Horizontal: Control + Option + H (default keyCode 4)
+        if flags == [.control, .option] && key == TileKeybindSettings.splitHorizontalKeyCode {
+            DispatchQueue.main.async { _ = StreamWindowManager.shared.splitActiveTiledScreen(orientation: .horizontal) }
+            return true
+        }
+        // Close Active Tile: Control + Option + Delete/Backspace (keyCode 51) or W
+        if flags == [.control, .option] && (key == 51 || key == TileKeybindSettings.closeTileKeyCode) {
+            DispatchQueue.main.async { StreamWindowManager.shared.closeActiveTile() }
+            return true
         }
         return false
     }

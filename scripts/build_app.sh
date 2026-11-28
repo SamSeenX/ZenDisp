@@ -17,7 +17,16 @@ rm -rf "$APP_DIR"
 mkdir -p "$MACOS_DIR"
 mkdir -p "$RESOURCES_DIR"
 
-cp "$PROJECT_DIR/.build/release/ZenDisp" "$MACOS_DIR/ZenDisp"
+BIN_PATH=""
+if [ -f "$PROJECT_DIR/.build/out/Products/Release/ZenDisp" ]; then
+    BIN_PATH="$PROJECT_DIR/.build/out/Products/Release/ZenDisp"
+elif [ -f "$PROJECT_DIR/.build/release/ZenDisp" ]; then
+    BIN_PATH="$PROJECT_DIR/.build/release/ZenDisp"
+elif [ -f "$PROJECT_DIR/.build/arm64-apple-macosx/release/ZenDisp" ]; then
+    BIN_PATH="$PROJECT_DIR/.build/arm64-apple-macosx/release/ZenDisp"
+fi
+echo "==> Found binary at $BIN_PATH"
+cp "$BIN_PATH" "$MACOS_DIR/ZenDisp"
 chmod +x "$MACOS_DIR/ZenDisp"
 cp "$PROJECT_DIR/Info.plist" "$CONTENTS_DIR/Info.plist"
 mkdir -p "$RESOURCES_DIR"

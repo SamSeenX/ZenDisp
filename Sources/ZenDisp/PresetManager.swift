@@ -1,13 +1,7 @@
 import Foundation
 
 private func gcd(_ a: UInt, _ b: UInt) -> UInt {
-    var x = a, y = b
-    while y != 0 {
-        let t = y
-        y = x % y
-        x = t
-    }
-    return x
+    b == 0 ? a : gcd(b, a % b)
 }
 
 public struct DisplayPreset: Codable, Equatable {
@@ -51,57 +45,59 @@ public struct DisplayPreset: Codable, Equatable {
         return height > width ? "\(rw):\(rh) Portrait • \(scaleLabel)" : "\(rw):\(rh) • \(scaleLabel)"
     }
     
-    public static let default1080p = DisplayPreset(width: 1920, height: 1080, name: "1920x1080 (1080p 16:9)")
-    public static let defaultCoding = DisplayPreset(width: 1920, height: 1280, name: "1920x1280 (Coding 3:2)")
-    public static let defaultPortrait = DisplayPreset(width: 1080, height: 1920, name: "1080x1920 (Tall Portrait 9:16)")
-    public static let default1440p = DisplayPreset(width: 2560, height: 1440, name: "2560x1440 (2K 16:9)")
-    public static let default900p = DisplayPreset(width: 1600, height: 900, name: "1600x900 (16:9)")
-    public static let defaults: [DisplayPreset] = [.default1080p, .defaultCoding, .defaultPortrait, .default1440p, .default900p]
+    public static let default1080p = DisplayPreset(width: 1920, height: 1080, name: "1080p (1920×1080 16:9)")
+    public static let default1440p = DisplayPreset(width: 2560, height: 1440, name: "2K (2560×1440 16:9)")
+    public static let defaults: [DisplayPreset] = [.default1080p, .default1440p]
 }
 
-public struct LayoutGroup: Codable, Equatable {
+public struct SplitTemplate: Codable, Equatable {
     public let id: String
     public let name: String
-    public let presets: [DisplayPreset]
-    
-    public init(name: String, presets: [DisplayPreset]) {
-        self.id = UUID().uuidString
+    public let orientation: String
+    public let ratio: Double
+    public let subtitle: String
+
+    public init(id: String = UUID().uuidString, name: String, orientation: String = "vertical", ratio: Double = 0.50, subtitle: String = "") {
+        self.id = id
         self.name = name
-        self.presets = presets
+        self.orientation = orientation
+        self.ratio = ratio
+        self.subtitle = subtitle
     }
+
+    public static let defaults: [SplitTemplate] = [
+        SplitTemplate(id: "dual_50", name: "Side-by-Side Dual (1:1)", orientation: "vertical", ratio: 0.50, subtitle: "2 Screens • 50/50 Split"),
+        SplitTemplate(id: "sidebar_70_30", name: "Main & Sidebar (70:30)", orientation: "vertical", ratio: 0.70, subtitle: "YouTube / Main + Side Code"),
+        SplitTemplate(id: "stacked_dual", name: "Top & Bottom Stacked", orientation: "horizontal", ratio: 0.50, subtitle: "2 Screens • Horizontal Split")
+    ]
 }
 
 public final class PresetManager {
     public static let shared = PresetManager()
     public static let didChangeNotification = Notification.Name("ZenDisp_PresetsDidChange")
     private let customPresetsKey = "ZenDisp_CustomPresets"
-    private let layoutGroupsKey = "ZenDisp_LayoutGroups_v2"
+    private let splitTemplatesKey = "ZenDisp_SplitTemplates_v1"
     private let scaleOverridesKey = "ZenDisp_ScaleOverrides_v1"
-    
+
     public private(set) var customPresets: [DisplayPreset] = []
-    public private(set) var layoutGroups: [LayoutGroup] = []
+    public private(set) var splitTemplates: [SplitTemplate] = []
     private var scaleOverrides: [String: UInt] = [:]
-    
+
     private init() { loadData() }
-    
+
     public var allPresets: [DisplayPreset] {
         let list = DisplayPreset.defaults + customPresets
         return list.map { p in p.withScale(scaleOverrides[p.id] ?? p.scaleFactor) }
     }
-    
+
     public func setScale(_ scale: UInt, for presetID: String) {
         scaleOverrides[presetID] = max(1, min(scale, 3))
         UserDefaults.standard.set(scaleOverrides, forKey: scaleOverridesKey)
         NotificationCenter.default.post(name: PresetManager.didChangeNotification, object: nil)
     }
-    
+
     public func scale(for presetID: String) -> UInt { scaleOverrides[presetID] ?? 2 }
-    
-    public func toggleHiDPI(for presetID: String) {
-        let current = scale(for: presetID)
-        setScale(current == 1 ? 2 : (current == 2 ? 3 : 1), for: presetID)
-    }
-    
+
     public func addCustomPreset(width: UInt, height: UInt, name: String, scaleFactor: UInt = 2) -> DisplayPreset {
         let preset = DisplayPreset(width: width, height: height, name: name, isCustom: true, scaleFactor: scaleFactor)
         customPresets.removeAll { $0.width == width && $0.height == height }
@@ -111,65 +107,68 @@ public final class PresetManager {
         NotificationCenter.default.post(name: PresetManager.didChangeNotification, object: nil)
         return preset
     }
-    
+
     public func removeCustomPreset(id: String) {
         customPresets.removeAll { $0.id == id }
         scaleOverrides.removeValue(forKey: id)
         saveCustomPresets()
         NotificationCenter.default.post(name: PresetManager.didChangeNotification, object: nil)
     }
-    
-    public func addLayoutGroup(name: String, presets: [DisplayPreset]) {
-        layoutGroups.append(LayoutGroup(name: name, presets: presets))
-        saveLayoutGroups()
-    }
-    
-    public func removeLayoutGroup(id: String) {
-        layoutGroups.removeAll { $0.id == id }
-        saveLayoutGroups()
+
+    public func addSplitTemplate(name: String, orientation: String = "vertical", ratio: Double = 0.50) {
+        let sub = "\(Int(ratio * 100))/\(Int((1 - ratio) * 100)) Split"
+        splitTemplates.append(SplitTemplate(name: name, orientation: orientation, ratio: ratio, subtitle: sub))
+        saveSplitTemplates()
         NotificationCenter.default.post(name: PresetManager.didChangeNotification, object: nil)
     }
-    
+
+    public func removeSplitTemplate(id: String) {
+        splitTemplates.removeAll { $0.id == id }
+        saveSplitTemplates()
+        NotificationCenter.default.post(name: PresetManager.didChangeNotification, object: nil)
+    }
+
     @discardableResult
-    public func saveCurrentLayout(name: String) -> LayoutGroup? {
-        let list = VirtualDisplayManager.shared.activeDisplaysList()
-        guard !list.isEmpty else { return nil }
-        let presets = list.map { $0.preset }
-        let group = LayoutGroup(name: name, presets: presets)
-        layoutGroups.append(group)
-        saveLayoutGroups()
-        for (index, item) in list.enumerated() {
-            if let frame = StreamWindowManager.shared.window(for: item.id)?.frame {
-                WindowStateManager.shared.saveFrame(frame, for: "Group_\(group.id)_Slot_\(index)")
-            }
-        }
+    public func saveCurrentSplitTemplate(name: String) -> SplitTemplate? {
+        guard let tc = StreamWindowManager.shared.tiledController else { return nil }
+        let orient = tc.rootNode.splitOrientation == .horizontal ? "horizontal" : "vertical"
+        let ratio = Double(tc.rootNode.splitRatio)
+        let template = SplitTemplate(name: name, orientation: orient, ratio: ratio, subtitle: "\(Int(ratio * 100))/\(Int((1 - ratio) * 100)) Split")
+        splitTemplates.append(template)
+        saveSplitTemplates()
         NotificationCenter.default.post(name: PresetManager.didChangeNotification, object: nil)
-        return group
+        return template
     }
-    
+
+    public func launchSplitTemplate(_ template: SplitTemplate) {
+        VirtualDisplayManager.shared.teardownAllDisplays()
+        guard let rootID = VirtualDisplayManager.shared.createSilentDisplay(preset: .default1080p) else { return }
+        let tc = TiledWindowController(initialDisplayID: rootID, preset: .default1080p)
+        StreamWindowManager.shared.setTiledController(tc)
+        let orient: TileSplitOrientation = template.orientation == "horizontal" ? .horizontal : .vertical
+        _ = tc.splitTile(orientation: orient, ratio: CGFloat(template.ratio))
+    }
+
     private func loadData() {
         if let dict = UserDefaults.standard.dictionary(forKey: scaleOverridesKey) as? [String: Int] {
             scaleOverrides = dict.mapValues { UInt($0) }
         }
         if let data = UserDefaults.standard.data(forKey: customPresetsKey),
            let decoded = try? JSONDecoder().decode([DisplayPreset].self, from: data) { customPresets = decoded }
-        if let data = UserDefaults.standard.data(forKey: layoutGroupsKey),
-           let decoded = try? JSONDecoder().decode([LayoutGroup].self, from: data), !decoded.isEmpty {
-            layoutGroups = decoded
+        if let data = UserDefaults.standard.data(forKey: splitTemplatesKey),
+           let decoded = try? JSONDecoder().decode([SplitTemplate].self, from: data), !decoded.isEmpty {
+            splitTemplates = decoded
         } else {
-            layoutGroups = [
-                LayoutGroup(name: "Side-by-Side Dual Workstation (1:1)", presets: [.default1080p, .default1080p]),
-                LayoutGroup(name: "Developer Coding Suite (3:2 + Tall 9:16)", presets: [.defaultCoding, .defaultPortrait])
-            ]
-            saveLayoutGroups()
+            splitTemplates = SplitTemplate.defaults
+            saveSplitTemplates()
         }
     }
-    
+
     private func saveCustomPresets() {
-        if let encoded = try? JSONEncoder().encode(customPresets) { UserDefaults.standard.set(encoded, forKey: customPresetsKey) }
+        if let enc = try? JSONEncoder().encode(customPresets) { UserDefaults.standard.set(enc, forKey: customPresetsKey) }
     }
-    
-    private func saveLayoutGroups() {
-        if let encoded = try? JSONEncoder().encode(layoutGroups) { UserDefaults.standard.set(encoded, forKey: layoutGroupsKey) }
+
+    private func saveSplitTemplates() {
+        if let enc = try? JSONEncoder().encode(splitTemplates) { UserDefaults.standard.set(enc, forKey: splitTemplatesKey) }
     }
 }
