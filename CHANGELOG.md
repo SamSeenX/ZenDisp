@@ -2,6 +2,15 @@
 
 All notable updates and milestones for ZenDisp are documented here.
 
+## [0.6.1] - 2026-11-28
+### Added
+* Built high-performance, zero-hydration static landing page in `landing/` powered by VanillaSSG with Vite 6.
+* Configured edge deployment architecture ready for Cloudflare Pages with canonical domain `https://zendisp.samseen.dev`.
+* Structured comprehensive product marketing sections highlighting zero-copy ScreenCaptureKit streaming, 1x/2x/3x HiDPI scaling, Control Center popover, layout groups, and rescue shortcuts.
+* Created compact 1:1 square OpenGraph preview card (256x256 PNG under 5KB) with Twitter summary card metadata compliant with strict social preview standards.
+* Added 3 architectural documentation guides in `landing/content/items/` covering virtual display mechanics, custom aspect ratios, and keyboard shortcuts.
+* Added direct DMG download button linking to official GitHub release binary `https://github.com/SamSeenX/ZenDisp/releases/latest/download/ZenDisp.dmg`.
+
 ## [0.6.0] - 2026-11-16
 ### Added
 * Added Individual Displays section to the Control Center popover, listing all display presets with clean icon launch buttons.

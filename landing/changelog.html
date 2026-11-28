@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Release Changelog | ZenDisp</title>
+  <meta name="description" content="Version history and release notes for ZenDisp macOS virtual display manager.">
+  <link rel="canonical" href="https://zendisp.samseen.dev/changelog.html">
+
+  <!-- Agentic Resource Discovery & LLM Directives -->
+  <link rel="ard" type="application/json" href="https://zendisp.samseen.dev/.well-known/ard.json">
+  <link rel="alternate" type="text/plain" href="https://zendisp.samseen.dev/llms.txt" title="LLM Content Manifest">
+    <!-- Search Engine Directives -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+
+  <!-- Canonical & OpenGraph -->
+  <meta property="og:site_name" content="ZenDisp">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Release Changelog | ZenDisp">
+  <meta property="og:description" content="Version history and release notes for ZenDisp macOS virtual display manager.">
+  <meta property="og:url" content="https://zendisp.samseen.dev/changelog.html">
+  <meta property="og:image" content="https://zendisp.samseen.dev/og-thumbnail.png">
+  <meta property="og:image:width" content="256">
+  <meta property="og:image:height" content="256">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="ZenDisp Emblem">
+
+  <!-- Twitter Compact Card (Side-by-Side Thumbnail) -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Release Changelog | ZenDisp">
+  <meta name="twitter:description" content="Version history and release notes for ZenDisp macOS virtual display manager.">
+  <meta name="twitter:image" content="https://zendisp.samseen.dev/og-thumbnail.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script>(function(){var s=localStorage.getItem('vanilla_app_theme');if(s==='dark'){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "ZenDisp",
+  "url": "https://zendisp.samseen.dev",
+  "description": "High performance native macOS virtual display manager with zero latency streaming."
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+  <div class="header-container">
+    <a href="/" class="brand-logo" aria-label="ZenDisp Home">
+      <span class="logo-icon">🖥️</span>
+      <span class="logo-text">ZenDisp</span>
+    </a>
+    <nav id="site-nav" class="site-nav" aria-label="Main Navigation"><ul class="nav-list">
+        <li><a href="/" class="nav-link">Home</a></li>
+        <li><a href="/#features" class="nav-link">Features</a></li>
+        <li><a href="/items/" class="nav-link">Docs</a></li>
+        <li><a href="/#shortcuts" class="nav-link">Shortcuts</a></li>
+        <li><a href="/changelog.html" class="nav-link active" aria-current="page">Changelog</a></li>
+        <li><a href="/about.html" class="nav-link">About</a></li>
+        <li><a href="https://github.com/SamSeenX/ZenDisp" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+      </ul></nav>
+    <div class="header-actions">
+      <a href="https://github.com/SamSeenX/ZenDisp/releases/latest/download/ZenDisp.dmg" class="header-download-btn" aria-label="Download ZenDisp DMG">
+        <span>Download DMG</span>
+      </a>
+      <button id="theme-toggle-btn" class="theme-toggle" aria-label="Toggle theme">🌙</button>
+      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <main class="container">
+    <div class="page-header">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        VERSION TRACKER
+      </div>
+      <h1>Release Changelog</h1>
+      <p>Continuous evolution, native performance benchmarks, and release milestones.</p>
+    </div>
+
+    <div class="prose changelog-body">
+      <h1>CHANGELOG.md</h1>
+<p>All notable updates and milestones for ZenDisp are documented here.</p>
+<h2>[0.6.1] - 2026-11-28</h2>
+<h3>Added</h3>
+* Built high-performance, zero-hydration static landing page in <code>landing/</code> powered by VanillaSSG with Vite 6.
+* Configured edge deployment architecture ready for Cloudflare Pages with canonical domain <code>https://zendisp.samseen.dev</code>.
+* Structured comprehensive product marketing sections highlighting zero-copy ScreenCaptureKit streaming, 1x/2x/3x <a href="/items/aspect-ratios-and-scaling/" class="cross-ref-link" title="Explore undefined">HiDPI scaling</a>, Control Center popover, <a href="/items/layout-groups-and-shortcuts/" class="cross-ref-link" title="Explore undefined">layout groups</a>, and rescue shortcuts.
+* Created compact 1:1 square OpenGraph preview card (256x256 PNG under 5KB) with Twitter summary card metadata compliant with strict social preview standards.
+* Added 3 architectural documentation guides in <code>landing/content/items/</code> covering virtual display mechanics, custom aspect ratios, and keyboard shortcuts.
+* Added direct DMG download button linking to official GitHub release binary <code>https://github.com/SamSeenX/ZenDisp/releases/latest/download/ZenDisp.dmg</code>.
+<h2>[0.6.0] - 2026-11-16</h2>
+<h3>Added</h3>
+* Added Individual Displays section to the Control Center popover, listing all display presets with clean icon launch buttons.
+* Standardized action buttons with sleek circular icons (play.circle.fill) and hover tooltips ('Launch') across both the popover and Preferences tabs.
+* Integrated trash icon buttons with hover tooltips ('Delete' and 'Delete Layout') across all preset cards and layout group rows.
+* Wrapped popover body inside an NSScrollView for smooth vertical scrolling across active monitors, individual presets, and multi-display layout groups.
+<h2>[0.5.9] - 2026-11-16</h2>
+<h3>Added</h3>
+* Replaced legacy text menu with a modern macOS Control Center popover (NSPopover with vibrant NSVisualEffectView).
+* Built interactive ActiveDisplayCard with inline power toggle switches, live resolution labels, and 1x/2x/3x scale pills.
+* Added Delete / Remove options for custom saved layouts both inside the Control Center popover and in the Preferences Layouts tab.
+* Fixed Release Cursor menu keybind to properly display and register Control + Escape (⌃⎋).
+* Published official GitHub Release v0.5.8 with downloadable ZenDisp.dmg binary asset.
+<h2>[0.5.8] - 2026-11-16</h2>
+<h3>Added</h3>
+* Implemented multi-density DPI scaling with 1x Standard, 2x Retina HiDPI, and 3x Ultra HiDPI modes.
+* Interactive 1x/2x/3x scale switcher in the menu bar dropdown under each running virtual display with instant live hot-reloading.
+* Added 3-way segmented control in Preferences display cards and custom resolution form for configuring default scale factors.
+* Proportional framebuffer backing store generation in VirtualDisplayManager (1920x1080 at 1x, 3840x2160 at 2x, 5760x3240 at 3x) for super-sampling.
+<h2>[0.5.7] - 2026-11-16</h2>
+<h3>Added</h3>
+* Built MenuBarController providing interactive menu bar controls with live status indicators for running <a href="/items/virtual-displays/" class="cross-ref-link" title="Explore undefined">virtual displays</a>.
+* Added per-display submenus in the status menu with instant HiDPI toggles (2x Retina vs 1x) and individual window close buttons.
+* Implemented live hot-reloading for running virtual displays, seamlessly recreating the display in the new DPI mode while preserving exact window positions.
+* Added "Save Current Layout as Preset..." menu option with native modal naming dialog, snapshotting active displays and custom window coordinates into reusable layout groups.
+* True 2x Retina backing store mode generation in VirtualDisplayManager for razor-sharp HiDPI text and UI rendering.
+* Completely purged legacy tag metadata from git history and pushed clean annotated tags to origin.
+<h2>[0.5.6] - 2026-11-16</h2>
+<h3>Fixed</h3>
+* Elevated SettingsWindowController window level above floating PiP stream windows (floatingWindow + 1) with orderFrontRegardless so Preferences and reference panels always appear in front of virtual displays.
+<h2>[0.5.5] - 2026-11-16</h2>
+<h3>Added</h3>
+* Implemented individual HiDPI toggle for every display preset and custom resolution form, allowing independent switching between Retina 2x and 1x Standard DPI.
+* Built automated DMG packaging pipeline in scripts/create_dmg.sh with /Applications symlink for 1-click drag-and-drop installation.
+* Redesigned README.md as a consumer-facing product showcase with feature breakdowns, shortcuts cheat sheet, and precompiled DMG download links.
+<h3>Fixed</h3>
+* Fixed background virtual display leak by adopting takeRetainedValue() on CoreGraphics Objective-C +alloc calls, ensuring displays automatically terminate from WindowServer and BetterDisplay immediately upon closing their PiP stream window.
+<h2>[0.5.4] - 2026-11-16</h2>
+<h3>Added</h3>
+* Built WindowStateManager providing automatic window frame persistence for individual display presets and multi-screen layout group slots.
+* StreamWindowController restores exact saved position, scale, and aspect ratio on spawn, and continuously persists window movements and live resizing.
+* Added off-screen safety validation against NSScreen.screens to ensure windows never restore outside visible display bounds.
+* Integrated cache clearing into panic reset (⌥⌘⌃R) so an emergency reset completely restores clean default auto-tiled layout geometry.
+<h2>[0.5.3] - 2026-11-16</h2>
+<h3>Fixed</h3>
+* Fixed Light Mode theme inversion by enforcing darkAqua appearance on SettingsWindow so buttons, segmented tabs, and text fields always render with high contrast.
+* Resolved inverted custom resolution form layout by wrapping the card container in a flipped NSView subclass.
+* Fixed build script self-termination bug by using exact binary process targeting (pkill -x).
+<h3>Added</h3>
+* Configured new default layout groups: Side-by-Side Dual Workstation (1:1 equal 1080p split) and Developer Coding Suite (3:2 coding IDE screen + 9:16 narrow tall vertical screen).
+* Added 1920x1280 (Coding 3:2) and 1080x1920 (Tall Portrait 9:16) default display presets with dynamic aspect ratio labels.
+* Upgraded StreamWindowController to calculate true aspect ratios (supporting portrait and 3:2) and automatically tile multi-screen windows side-by-side.
+<h2>[0.5.2] - 2026-11-16</h2>
+<h3>Fixed</h3>
+* Converted PresetRowCard and custom container from NSBox to layer-backed NSView with flipped coordinates (isFlipped = true), completely removing AppKit NSBox bezel clipping.
+* Re-architected typography contrast: pure white bold titles (#ffffff), silver subtitle tags (#d8d8d8), and vibrant electric-cyan headers (#70c4ff).
+* Added rich dark backing layer (NSColor(red: 0.08, green: 0.10, blue: 0.14, alpha: 0.88)) behind window shell to eliminate desktop wallpaper bleed-through while preserving border frosted glass vibrancy.
+* Standardized 64 pt card heights with generous 22 to 24 pt label frames, preventing font ascender truncation.
+<h2>[0.5.1] - 2026-11-16</h2>
+<h3>Fixed</h3>
+* Resolved vertical text and button clipping inside PresetRowCard by expanding card height to 60 pt and rebalancing label coordinates.
+* Expanded action button widths (Spawn 95 pt, Remove 98 pt) to prevent label truncation to "Remo...".
+* Fixed clipping of "ADD CUSTOM RESOLUTION" container header by expanding box height to 140 pt with generous top margins.
+* Suppressed unwanted green focus ring on segmented tab switcher by configuring focusRingType to none.
+<h2>[0.5.0] - 2026-11-16</h2>
+<h3>Added</h3>
+* Compiled multi-resolution AppIcon.icns from vector SVG and integrated into application bundle.
+* Configured Info.plist with CFBundleIconFile and enabled Dock presence (LSUIElement = false) so ZenDisp displays in the macOS Dock and application switcher.
+* Implemented applicationShouldHandleReopen in AppDelegate to show Preferences upon clicking the Dock icon.
+* Redesigned Preferences window using frosted glass vibrancy (NSVisualEffectView), custom segmented header, and dark translucent cards.
+* Extracted PresetRowCard into a dedicated component with SF Symbol glyphs, specs pill tags, and styled action buttons.
+* Styled Layouts and Navigation tabs with card containers, SF Symbols, and monospaced keycap badges.
+* Maintained strict code modularity with all Swift files under 160 lines.
+<h2>[0.4.1] - 2026-11-16</h2>
+<h3>Added</h3>
+* Built scrollable screen configurations list in DisplaysTabView with individual Spawn and Remove buttons.
+* Added inline Add Custom Configuration form with custom Width, Height, and Name fields.
+* Proactively modularized preferences into DisplaysTabView, LayoutsTabView, and NavigationTabView to keep all files under 170 lines.
+<h2>[0.4.0] - 2026-11-16</h2>
+<h3>Added</h3>
+* Upgraded to Multi-Display architecture supporting multiple simultaneous virtual displays.
+* Automatic PiP Stream Window creation for every newly spawned virtual monitor.
+* Added PresetManager with custom resolution storage and one-click Layout Groups.
+* Built tabbed Preferences window with Virtual Displays, Layout Groups, and Navigation controls.
+* Created minimalist vector AppIcon.svg with dual nested displays in cyan and violet gradients.
+<h2>[0.3.2] - 2026-11-16</h2>
+<h3>Fixed</h3>
+* Changed cursor release hotkey to Control + Escape (⌃⎋) to prevent conflicts with macOS Accessibility Spoken Content.
+* Silenced startup Accessibility permission dialogs by removing forced prompts from applicationDidFinishLaunching.
+* Added native SettingsWindowController for viewing shortcuts, navigation instructions, and privacy controls.
+<h2>[0.3.1] - 2026-11-16</h2>
+<h3>Fixed</h3>
+* Generated and trusted local code signing certificate ZenDisp Local in login keychain to ensure macOS TCC permanently persists Screen Recording permissions across relaunches.
+* Removed tccutil reset command from build script to prevent wiping user permissions during installs.
+* Added NSEvent addLocalMonitorForEvents in AppDelegate to capture Option + Escape hotkey when the full-screen Stream Viewer is focused.
+* Made releaseToHost in CursorRouter unconditional to guarantee mouse returns to primary display center.
+<h2>[0.3.0] - 2026-11-16</h2>
+<h3>Added</h3>
+* Replaced synthetic event simulation with CursorRouter snap-to-virtual cursor teleportation.
+* Added automatic cursor release to host display on three-finger Space swipe via NSWorkspace activeSpaceDidChangeNotification.
+* Added manual cursor release hotkey (Option + Escape or Command + Escape) to jump cursor back to the host display instantly.
+* Added Release Cursor to Main Screen menu item in status menu.
+<h2>[0.2.2] - 2026-11-14</h2>
+<h3>Fixed</h3>
+* Fixed TCC permission loop by binding ad-hoc code signature directly to designated requirement identifier "com.samseen.ZenDisp".
+* Added NSScreenCaptureUsageDescription to Info.plist.
+* Updated build pipeline to install directly into /Applications/ZenDisp.app and strip Gatekeeper quarantine attributes (xattr -cr) to eliminate App Translocation.
+<h2>[0.2.1] - 2026-11-14</h2>
+<h3>Fixed</h3>
+* Added preflight checks (CGPreflightScreenCaptureAccess and AXIsProcessTrusted) to prevent repetitive authorization prompts on launch once granted.
+* Applied stable bundle identifier (com.samseen.ZenDisp) during ad-hoc codesigning to preserve macOS TCC permissions across builds.
+* Refactored menu creation in AppDelegate to keep source files under 150 lines.
+<h2>[0.2.0] - 2026-11-14</h2>
+<h3>Added</h3>
+* Enabled live mouse cursor capture on the PiP stream via ScreenCaptureKit.
+* Implemented direct mouse click and drag forwarding in InputForwarder, translating local window coordinates to the virtual display global coordinate space.
+* Added support for left click, right click, dragging, and scroll wheel directly inside the PiP stream window.
+<h2>[0.1.1] - 2026-11-14</h2>
+<h3>Fixed</h3>
+* Replaced Swift protocol casting with native Key-Value Coding and direct C function pointers to resolve SIGABRT abort during virtual display instantiation.
+* Added explicit macOS system authorization triggers for Screen Recording (CGRequestScreenCaptureAccess) and Accessibility (AXIsProcessTrustedWithOptions) on launch.
+<h2>[0.1.0] - 2026-11-14</h2>
+<h3>Added</h3>
+* Dynamic CGVirtualDisplay engine supporting 1600x900, 1080p, and 1440p presets.
+* ScreenCaptureKit stream receiver using zero-copy IOSurface frames.
+* Picture-in-Picture floating window with GPU aspect-fit downscaling and full-screen toggle.
+* NSStatusBar menu bar interface with dynamic state display and hotkey triggers.
+* Emergency panic reset hotkey (Option + Command + Control + R) for teardown and ColorSync restore.
+* Build script with ad-hoc signing producing standalone ZenDisp.app bundle.
+    </div>
+  </main>
+
+  <footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <div class="footer-logo">🖥️ ZenDisp</div>
+      <p class="footer-tagline">High performance native macOS virtual display manager with zero latency streaming.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer Navigation">
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul><li><a href="/">Overview</a></li><li><a href="/#features">Features</a></li><li><a href="/#shortcuts">Keyboard Shortcuts</a></li><li><a href="https://github.com/SamSeenX/ZenDisp/releases/latest/download/ZenDisp.dmg">Download ZenDisp.dmg</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul><li><a href="/items/">Documentation</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/about.html">About & Architecture</a></li><li><a href="https://github.com/SamSeenX/ZenDisp" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul><li><a href="/privacy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms of Service</a></li><li><a href="https://github.com/SamSeenX/ZenDisp/issues" target="_blank" rel="noopener noreferrer">Report Issue ↗</a></li></ul>
+      </div>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 ZenDisp by SamSeen. Released under MIT License for macOS 13.0 and newer.</p>
+  </div>
+</footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

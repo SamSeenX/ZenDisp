@@ -6,3 +6,5 @@ Packages/
 ZenDisp.app/
 build/
 .swiftpm/
+landing/node_modules/
+landing/dist/

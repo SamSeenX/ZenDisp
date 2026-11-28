@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zendisp.samseen.dev/sitemap.xml

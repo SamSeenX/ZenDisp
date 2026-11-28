@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZenDisp: Zero Latency Native macOS Virtual Display Manager</title>
+  <meta name="description" content="Native macOS virtual display manager with zero-copy ScreenCaptureKit streaming, multi-density HiDPI scaling, and floating PiP overlays. Free and open source.">
+    <!-- Search Engine Directives -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+
+  <!-- Canonical & OpenGraph -->
+  <meta property="og:site_name" content="ZenDisp">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ZenDisp: Zero Latency Native macOS Virtual Display Manager">
+  <meta property="og:description" content="Native macOS virtual display manager with zero-copy ScreenCaptureKit streaming, multi-density HiDPI scaling, and floating PiP overlays. Free and open source.">
+  <meta property="og:url" content="https://zendisp.samseen.dev/">
+  <meta property="og:image" content="https://zendisp.samseen.dev/og-thumbnail.png">
+  <meta property="og:image:width" content="256">
+  <meta property="og:image:height" content="256">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="ZenDisp Emblem">
+
+  <!-- Twitter Compact Card (Side-by-Side Thumbnail) -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ZenDisp: Zero Latency Native macOS Virtual Display Manager">
+  <meta name="twitter:description" content="Native macOS virtual display manager with zero-copy ScreenCaptureKit streaming, multi-density HiDPI scaling, and floating PiP overlays. Free and open source.">
+  <meta name="twitter:image" content="https://zendisp.samseen.dev/og-thumbnail.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script>(function(){var s=localStorage.getItem('vanilla_app_theme');if(s==='dark'){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <link rel="canonical" href="https://zendisp.samseen.dev/">
+</head>
+<body>
+  <header class="site-header">
+  <div class="header-container">
+    <a href="/" class="brand-logo" aria-label="ZenDisp Home">
+      <span class="logo-icon">🖥️</span>
+      <span class="logo-text">ZenDisp</span>
+    </a>
+    <nav id="site-nav" class="site-nav" aria-label="Main Navigation"><ul class="nav-list">
+        <li><a href="/" class="nav-link active" aria-current="page">Home</a></li>
+        <li><a href="/#features" class="nav-link">Features</a></li>
+        <li><a href="/items/" class="nav-link">Docs</a></li>
+        <li><a href="/#shortcuts" class="nav-link">Shortcuts</a></li>
+        <li><a href="/changelog.html" class="nav-link">Changelog</a></li>
+        <li><a href="/about.html" class="nav-link">About</a></li>
+        <li><a href="https://github.com/SamSeenX/ZenDisp" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+      </ul></nav>
+    <div class="header-actions">
+      <a href="https://github.com/SamSeenX/ZenDisp/releases/latest/download/ZenDisp.dmg" class="header-download-btn" aria-label="Download ZenDisp DMG">
+        <span>Download DMG</span>
+      </a>
+      <button id="theme-toggle-btn" class="theme-toggle" aria-label="Toggle theme">🌙</button>
+      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="status-pill"><span class="status-dot"></span><span>MACOS 13+ • RELEASE V0.6.0</span></div>
+      <h1>Zero Latency Virtual Displays for macOS</h1>
+      <p>Hardware accelerated <a href="/items/virtual-displays/" class="cross-ref-link" title="Explore undefined">virtual displays</a> with zero-copy ScreenCaptureKit streaming, multi-density <a href="/items/aspect-ratios-and-scaling/" class="cross-ref-link" title="Explore undefined">HiDPI scaling</a>, and picture in picture overlays without third party drivers.</p>
+      <div class="hero-actions">
+        <a href="https://github.com/SamSeenX/ZenDisp/releases/latest/download/ZenDisp.dmg" class="btn btn-primary" aria-label="Download ZenDisp DMG"><span>⬇ Download ZenDisp.dmg</span></a>
+        <a href="https://github.com/SamSeenX/ZenDisp" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><span>GitHub Source ↗</span></a>
+      </div>
+      <div class="terminal-card">
+        <div class="terminal-header"><span>DIRECT RELEASE BINARY</span><span class="terminal-prompt-tag">CURL</span></div>
+        <div class="terminal-body">
+          <div class="terminal-code"><span class="terminal-prompt-symbol">$</span><span id="copy-cmd-text">curl -LO https://github.com/SamSeenX/ZenDisp/releases/latest/download/ZenDisp.dmg</span></div>
+          <button id="copy-cmd-btn" class="copy-btn" aria-label="Copy download command">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="spec-ledger">
+      <div class="spec-cell"><div class="spec-value">&lt;30 MB</div><div class="spec-label">RAM Footprint</div></div>
+      <div class="spec-cell"><div class="spec-value">60 FPS</div><div class="spec-label">Zero Copy Stream</div></div>
+      <div class="spec-cell"><div class="spec-value">3x HiDPI</div><div class="spec-label">Max Retina Scale</div></div>
+      <div class="spec-cell"><div class="spec-value">$0</div><div class="spec-label">Free & MIT Open</div></div>
+    </section>
+
+    <section id="features" class="ledger-grid">
+      <div class="ledger-item">
+        <div class="ledger-meta">CORE ARCHITECTURE</div>
+        <h3>Zero Copy IOSurface Pipeline</h3>
+        <p>Uses ScreenCaptureKit and QuartzCore CALayers to stream frames directly into GPU memory without CPU buffer copies, ensuring 60fps responsiveness.</p>
+      </div>
+      <div class="ledger-item">
+        <div class="ledger-meta">DISPLAY ENGINE</div>
+        <h3>Multi Density HiDPI Scaling</h3>
+        <p>Switch between 1x Standard (110 DPI), 2x Retina (220 DPI), and 3x Ultra HiDPI (330 DPI) with live hot reloading while maintaining window coordinates.</p>
+      </div>
+      <div class="ledger-item">
+        <div class="ledger-meta">POPULAR WORKSPACES</div>
+        <h3>Curated Aspect Ratios</h3>
+        <p>Optimized display presets for developers and designers: 16:9 widescreen, 16:10 productivity, 3:2 coding suite, and 9:16 mobile portrait.</p>
+      </div>
+      <div class="ledger-item">
+        <div class="ledger-meta">CONTROL CENTER</div>
+        <h3>Modern Popover Interface</h3>
+        <p>Manage all displays from a crisp macOS Control Center popover equipped with inline power switches, scaling pills, and quick launch buttons.</p>
+      </div>
+      <div class="ledger-item">
+        <div class="ledger-meta">PERSISTENCE</div>
+        <h3>Layout Groups & Snapshots</h3>
+        <p>Snapshot multi monitor arrangements with custom window positions into named <a href="/items/layout-groups-and-shortcuts/" class="cross-ref-link" title="Explore undefined">layout groups</a> and restore full workspaces with one click.</p>
+      </div>
+      <div class="ledger-item">
+        <div class="ledger-meta">FAILSAFE RESCUE</div>
+        <h3>Panic Reset & Cursor Warp</h3>
+        <p>Press Control + Escape to instantly rescue your cursor to primary screen center, or Option + Command + Control + R to cleanly tear down <a href="/items/virtual-displays/" class="cross-ref-link" title="Explore undefined">virtual displays</a>.</p>
+      </div>
+    </section>
+
+    <section id="shortcuts" style="margin: 3rem 0; padding: 2rem; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+      <h2 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--accent);">Global Keyboard Shortcuts</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+        <div style="padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+          <div style="font-family: var(--font-mono); font-size: 1.1rem; font-weight: 700; color: var(--accent); margin-bottom: 0.35rem;">⌃⎋ (Control + Escape)</div>
+          <p style="color: var(--text-secondary); font-size: 0.88rem; margin: 0;">Release Cursor: Warps mouse pointer immediately to the center of your main display.</p>
+        </div>
+        <div style="padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+          <div style="font-family: var(--font-mono); font-size: 1.1rem; font-weight: 700; color: var(--accent-secondary); margin-bottom: 0.35rem;">⌥⌘⌃R (Opt + Cmd + Ctrl + R)</div>
+          <p style="color: var(--text-secondary); font-size: 0.88rem; margin: 0;">Panic Reset: Instantly closes all <a href="/items/virtual-displays/" class="cross-ref-link" title="Explore undefined">virtual displays</a> and resets macOS monitor layout.</p>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin: 3rem 0; text-align: center; padding: 2.5rem 1.5rem; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+      <h2 style="font-size: 1.8rem; margin-bottom: 0.8rem;">Ready for Next-Gen Virtual Displays?</h2>
+      <p style="color: var(--text-secondary); max-width: 580px; margin: 0 auto 1.8rem;">Download ZenDisp for macOS 13 or newer on Apple Silicon or Intel Macs. No subscriptions, no ads, and zero telemetry.</p>
+      <div class="hero-actions" style="margin-bottom: 0;">
+        <a href="https://github.com/SamSeenX/ZenDisp/releases/latest/download/ZenDisp.dmg" class="btn btn-primary">Download ZenDisp v0.6.0 DMG</a>
+        <a href="/items/" class="btn btn-secondary">Read Documentation</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <div class="footer-logo">🖥️ ZenDisp</div>
+      <p class="footer-tagline">High performance native macOS virtual display manager with zero latency streaming.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer Navigation">
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul><li><a href="/">Overview</a></li><li><a href="/#features">Features</a></li><li><a href="/#shortcuts">Keyboard Shortcuts</a></li><li><a href="https://github.com/SamSeenX/ZenDisp/releases/latest/download/ZenDisp.dmg">Download ZenDisp.dmg</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul><li><a href="/items/">Documentation</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/about.html">About & Architecture</a></li><li><a href="https://github.com/SamSeenX/ZenDisp" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul><li><a href="/privacy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms of Service</a></li><li><a href="https://github.com/SamSeenX/ZenDisp/issues" target="_blank" rel="noopener noreferrer">Report Issue ↗</a></li></ul>
+      </div>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 ZenDisp by SamSeen. Released under MIT License for macOS 13.0 and newer.</p>
+  </div>
+</footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
