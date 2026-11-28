@@ -2,13 +2,25 @@
 
 All notable updates and milestones for ZenDisp are documented here.
 
-## [0.6.2] - 2026-11-28
+## [0.7.0] - 2026-11-29
 ### Added
-* Redesigned landing page UI/UX into a pro-tier macOS software showcase with deep OLED canvas and specular glass styling.
-* Built interactive macOS Hero playground featuring a simulated native top menu bar and Control Center popover.
-* Implemented live client-side interactive feedback for display power toggles, 1x/2x/3x Retina HiDPI scale switching, aspect ratio presets, and cursor rescue shortcuts.
-* Upgraded features section into an Apple/Linear-caliber asymmetrical Bento grid with tactile keycap badges and zero-copy data path visualization.
-* Proactively modularized styles into single-responsibility stylesheets (hero-showcase.css, popover.css, preview.css, bento.css) strictly under 180 lines each.
+* Recursive Single-Window Tiled Virtual Displays: Split any active virtual monitor vertically (`⌃⌥V`) or horizontally (`⌃⌥H`) into independent virtual displays hosted within a single unified window.
+* Draggable Tile Divider with Real-Time Mock Preview: Interactive draggable divider handle between split tiles featuring an ultra-smooth 120fps preview guide (`TileResizeGuideView`) with live percentage and resolution badges.
+* Atomic Mode Commit on Divider Release: Dragging the divider smoothly previews custom split ratios (such as 70/30 for YouTube and Code Editor), and on mouse release commits native resolutions to macOS WindowServer with zero stream flicker.
+* Flush Virtual Display Topology Alignment: Seamless cursor traversal across screen boundaries using native `CGConfigureDisplayOrigin` mathematics, eliminating display overlap and cursor escaping.
+* Single-Window Split Screen Templates: Replaced legacy multi-window workspace groups with unified `SplitTemplate` models (Dual 50:50, Main & Sidebar 70:30, Stacked Horizontal) in both the popover menu and Settings.
+* Non-Destructive In-Place DPI Scaling: Toggling 1x, 2x Retina, and 3x Ultra scales on tiled displays updates WindowServer modes in place without ejecting displays into standalone windows.
+* Streamlined HUD Overlay: Added quick keybind reference for `⌃⎋` (Release Cursor), integrated top-right close button, 10-second automatic fade timeout, and corner-hover gesture to re-summon the HUD.
+* Expanded Studio Canvas: Increased default studio workspace dimensions to 1152px wide for comfortable reading and natural mouse movement.
+
+## [0.6.3] - 2026-11-28
+### Added
+* Built native StreamHUDOverlayView providing a frosted glass instruction overlay anchored to the bottom-right corner of each virtual display stream window.
+* Added live global cursor tracking via CGEvent location to detect when the mouse pointer leaves a virtual display's bounds.
+* Implemented per-screen targeted cursor warp shortcuts (Control + Option + 1 for Screen 1, Control + Option + 2 for Screen 2, up to 9 displays).
+* Added automatic full-screen HUD discovery banner with a smooth 8-second auto-fade timer.
+* Added Escape (⎋) shortcut to instantly exit full-screen mode and Option + D to dismiss instruction overlays.
+* Updated Preferences Navigation & Shortcuts documentation tab with all new warp and overlay keybindings.
 
 ## [0.6.1] - 2026-11-28
 ### Added

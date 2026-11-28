@@ -91,6 +91,18 @@
     <div class="prose changelog-body">
       <h1>CHANGELOG.md</h1>
 <p>All notable updates and milestones for ZenDisp are documented here.</p>
+<h2>[0.7.0] - 2026-11-29</h2>
+<h3>Added</h3>
+<ul>
+<li>Recursive Single-Window Tiled <a href="/items/virtual-displays/" class="cross-ref-link" title="Explore undefined">Virtual Displays</a>: Split any active virtual monitor vertically (<code>⌃⌥V</code>) or horizontally (<code>⌃⌥H</code>) into independent virtual displays hosted within a single unified window.</li>
+<li>Draggable Tile Divider with Real-Time Mock Preview: Interactive draggable divider handle between split tiles featuring an ultra-smooth 120fps preview guide (<code>TileResizeGuideView</code>) with live percentage and resolution badges.</li>
+<li>Atomic Mode Commit on Divider Release: Dragging the divider smoothly previews custom split ratios (such as 70/30 for YouTube and Code Editor), and on mouse release commits native resolutions to macOS WindowServer with zero stream flicker.</li>
+<li>Flush Virtual Display Topology Alignment: Seamless cursor traversal across screen boundaries using native <code>CGConfigureDisplayOrigin</code> mathematics, eliminating display overlap and cursor escaping.</li>
+<li>Single-Window Split Screen Templates: Replaced legacy multi-window workspace groups with unified <code>SplitTemplate</code> models (Dual 50:50, Main & Sidebar 70:30, Stacked Horizontal) in both the popover menu and Settings.</li>
+<li>Non-Destructive In-Place DPI Scaling: Toggling 1x, 2x Retina, and 3x Ultra scales on tiled displays updates WindowServer modes in place without ejecting displays into standalone windows.</li>
+<li>Streamlined HUD Overlay: Added quick keybind reference for <code>⌃⎋</code> (Release Cursor), integrated top-right close button, 10-second automatic fade timeout, and corner-hover gesture to re-summon the HUD.</li>
+<li>Expanded Studio Canvas: Increased default studio workspace dimensions to 1152px wide for comfortable reading and natural mouse movement.</li>
+</ul>
 <h2>[0.6.3] - 2026-11-28</h2>
 <h3>Added</h3>
 <ul>
@@ -100,15 +112,6 @@
 <li>Added automatic full-screen HUD discovery banner with a smooth 8-second auto-fade timer.</li>
 <li>Added Escape (⎋) shortcut to instantly exit full-screen mode and Option + D to dismiss instruction overlays.</li>
 <li>Updated Preferences Navigation & Shortcuts documentation tab with all new warp and overlay keybindings.</li>
-</ul>
-<h2>[0.6.2] - 2026-11-28</h2>
-<h3>Added</h3>
-<ul>
-<li>Redesigned landing page UI/UX into a pro-tier macOS software showcase with deep OLED canvas and specular glass styling.</li>
-<li>Built interactive macOS Hero playground featuring a simulated native top menu bar and Control Center popover.</li>
-<li>Implemented live client-side interactive feedback for display power toggles, 1x/2x/3x Retina HiDPI scale switching, aspect ratio presets, and cursor rescue shortcuts.</li>
-<li>Upgraded features section into an Apple/Linear-caliber asymmetrical Bento grid with tactile keycap badges and zero-copy data path visualization.</li>
-<li>Proactively modularized styles into single-responsibility stylesheets (hero-showcase.css, popover.css, preview.css, bento.css) strictly under 180 lines each.</li>
 </ul>
 <h2>[0.6.1] - 2026-11-28</h2>
 <h3>Added</h3>
@@ -148,7 +151,7 @@
 <h2>[0.5.7] - 2026-11-16</h2>
 <h3>Added</h3>
 <ul>
-<li>Built MenuBarController providing interactive menu bar controls with live status indicators for running <a href="/items/virtual-displays/" class="cross-ref-link" title="Explore undefined">virtual displays</a>.</li>
+<li>Built MenuBarController providing interactive menu bar controls with live status indicators for running virtual displays.</li>
 <li>Added per-display submenus in the status menu with instant HiDPI toggles (2x Retina vs 1x) and individual window close buttons.</li>
 <li>Implemented live hot-reloading for running virtual displays, seamlessly recreating the display in the new DPI mode while preserving exact window positions.</li>
 <li>Added "Save Current Layout as Preset..." menu option with native modal naming dialog, snapshotting active displays and custom window coordinates into reusable layout groups.</li>

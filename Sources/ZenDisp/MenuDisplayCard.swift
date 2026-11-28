@@ -35,17 +35,8 @@ final class ActiveDisplayCard: NSView {
         let sub = NSTextField(labelWithString: "\(preset.width) × \(preset.height) • \(preset.aspectLabel)")
         sub.font = NSFont.systemFont(ofSize: 10, weight: .medium)
         sub.textColor = NSColor(white: 0.75, alpha: 1.0)
-        sub.frame = NSRect(x: 34, y: 26, width: bounds.width - 120, height: 14)
+        sub.frame = NSRect(x: 34, y: 26, width: bounds.width - 90, height: 14)
         addSubview(sub)
-
-        let broadcastBtn = NSButton(frame: NSRect(x: bounds.width - 76, y: 10, width: 24, height: 20))
-        broadcastBtn.bezelStyle = .inline
-        broadcastBtn.image = NSImage(systemSymbolName: "antenna.radiowaves.left.and.right", accessibilityDescription: "Broadcast")
-        broadcastBtn.contentTintColor = NSColor(red: 0.08, green: 0.72, blue: 0.65, alpha: 1.0)
-        broadcastBtn.toolTip = "Broadcast to iPad, iPhone, Android, or Web Browser"
-        broadcastBtn.target = self
-        broadcastBtn.action = #selector(openBroadcast)
-        addSubview(broadcastBtn)
         
         let toggle = NSSwitch(frame: NSRect(x: bounds.width - 48, y: 10, width: 38, height: 20))
         toggle.state = .on
@@ -61,10 +52,6 @@ final class ActiveDisplayCard: NSView {
     
     @objc private func toggleClosed() {
         VirtualDisplayManager.shared.teardownDisplay(id: displayID)
-    }
-
-    @objc private func openBroadcast() {
-        BroadcastModalController.shared.show(for: displayID)
     }
     
     @objc private func scaleChanged(_ sender: NSSegmentedControl) {

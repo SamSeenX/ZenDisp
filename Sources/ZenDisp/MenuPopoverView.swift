@@ -69,14 +69,14 @@ public final class MenuPopoverView: NSVisualEffectView {
             contentStack.addArrangedSubview(row)
         }
         
-        contentStack.addArrangedSubview(makeSectionHeader("WORKSPACE LAYOUT GROUPS"))
-        for (idx, group) in PresetManager.shared.layoutGroups.enumerated() {
-            let row = MenuGroupRow(group: group, index: idx, onLaunch: { i in
-                let g = PresetManager.shared.layoutGroups
-                if i >= 0 && i < g.count { VirtualDisplayManager.shared.launchGroup(g[i]) }
+        contentStack.addArrangedSubview(makeSectionHeader("SPLIT SCREEN TEMPLATES"))
+        for (idx, template) in PresetManager.shared.splitTemplates.enumerated() {
+            let row = MenuGroupRow(template: template, index: idx, onLaunch: { i in
+                let t = PresetManager.shared.splitTemplates
+                if i >= 0 && i < t.count { PresetManager.shared.launchSplitTemplate(t[i]) }
             }, onDelete: { i in
-                let g = PresetManager.shared.layoutGroups
-                if i >= 0 && i < g.count { PresetManager.shared.removeLayoutGroup(id: g[i].id) }
+                let t = PresetManager.shared.splitTemplates
+                if i >= 0 && i < t.count { PresetManager.shared.removeSplitTemplate(id: t[i].id) }
             })
             contentStack.addArrangedSubview(row)
         }

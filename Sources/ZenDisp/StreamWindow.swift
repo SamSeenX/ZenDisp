@@ -89,6 +89,11 @@ public final class StreamWindowController: NSWindowController, NSWindowDelegate 
             totalScreens: total
         )
     }
+
+    public func windowDidBecomeKey(_ notification: Notification) {
+        hudOverlay.resetDismissal()
+        checkCursorState()
+    }
     
     public func closeStream() {
         trackingTimer?.invalidate()

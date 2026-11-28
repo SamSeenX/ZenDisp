@@ -20,5 +20,9 @@ ZenDisp is a native Swift menu bar application for macOS 13+ (Ventura and newer)
 * Control Center Menu Popover: Native NSPopover with dark blurred vibrancy hosts ActiveDisplayCards with inline power toggle switches, 1x/2x/3x scale pills, custom layout deletion, and hotkey badges.
 * Custom Layout Snapshots: Dynamic layout capture serializes active virtual monitors, their DPI states, and exact window coordinates into persistent LayoutGroups.
 * Multi-Density Scale Architecture: Supports 1x Standard (110 DPI), 2x Retina HiDPI (220 DPI), and 3x Ultra HiDPI (330 DPI) with proportional framebuffer backing stores and live in-place hot-reloading.
+* Recursive Tiled Virtual Displays: High-performance tiling engine hosting multiple independent virtual displays within a single unified studio window. Supports vertical (`⌃⌥V`) and horizontal (`⌃⌥H`) recursive splits up to 3 levels deep.
+* 120fps Mock Resize Guide (`TileResizeGuideView`): Interactive draggable divider handle triggers a lightweight mock preview overlay during dragging, eliminating video layer thrashing and committing exact resolutions on mouse release.
+* Border Adjacency Topology: `TileTopologyManager` applies `CGConfigureDisplayOrigin` mathematics to ensure adjacent virtual displays sit flush with zero pixel gap or coordinate overlap for seamless cursor traversal.
+* Single-Window Split Templates: Replaces legacy multi-window groups with unified `SplitTemplate` models (Dual 50:50, Main & Sidebar 70:30, Stacked) launchable with a single click.
 * Ad-hoc or local trusted keychain certificate code signing and manual bundle structure via `scripts/build_app.sh` allowing direct CLI compilation without requiring Xcode GUI.
 * Static Landing Architecture (`landing/`): Built with VanillaSSG on Vite 6. Ships zero hydration overhead, compact 1:1 square OpenGraph preview (256x256 PNG under 5KB), and full SEO schema ready for Cloudflare Pages edge hosting.

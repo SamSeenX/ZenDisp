@@ -1,52 +1,97 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
   <defs>
-    <radialGradient id="bgGrad" cx="50%" cy="40%" r="70%">
-      <stop offset="0%" stop-color="#0f151e"/>
-      <stop offset="60%" stop-color="#080b10"/>
-      <stop offset="100%" stop-color="#040608"/>
-    </radialGradient>
-    <linearGradient id="displayGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#14b8a6"/>
-      <stop offset="100%" stop-color="#0d9488"/>
+    <!-- Luminous, clean squircle background -->
+    <linearGradient id="squircleBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="60%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e2e8f0" />
     </linearGradient>
+
+    <!-- Monitor frame gradient -->
+    <linearGradient id="monitorFrame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+
+    <!-- Glass screen gradient -->
+    <linearGradient id="screenGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+
+    <!-- Aluminum stand gradient -->
+    <linearGradient id="standGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+
+    <!-- Serene Cyan Accent -->
+    <linearGradient id="cyanAccent" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+
+    <!-- Subtle canvas drop shadow -->
+    <filter id="canvasShadow" x="-10%" y="-5%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.12" />
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08" />
+    </filter>
+
+    <!-- Display shadow -->
+    <filter id="displayShadow" x="-20%" y="-10%" width="140%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.20" />
+    </filter>
   </defs>
 
-  <!-- Background -->
-  <rect width="256" height="256" rx="20" fill="url(#bgGrad)"/>
-  <rect x="2" y="2" width="252" height="252" rx="18" fill="none" stroke="#1c232e" stroke-width="2"/>
-  <rect x="6" y="6" width="244" height="244" rx="14" fill="none" stroke="#14b8a6" stroke-width="1" stroke-opacity="0.3"/>
+  <!-- Squircle Base with Soft Apple Shadow -->
+  <rect x="20" y="20" width="216" height="216" rx="50" ry="50" fill="url(#squircleBg)" filter="url(#canvasShadow)" stroke="#e2e8f0" stroke-width="1.5" />
 
-  <!-- Monitor Icon Centerpiece -->
-  <g transform="translate(128, 92)">
-    <!-- Shadow Glow -->
-    <rect x="-62" y="-42" width="124" height="84" rx="10" fill="#14b8a6" fill-opacity="0.08"/>
-    <!-- Outer Bezel -->
-    <rect x="-60" y="-40" width="120" height="80" rx="8" fill="#0e131a" stroke="#1c232e" stroke-width="2.5"/>
-    <rect x="-58" y="-38" width="116" height="76" rx="6" fill="none" stroke="#14b8a6" stroke-width="1.2" stroke-opacity="0.5"/>
-    <!-- Screen Surface -->
-    <rect x="-52" y="-32" width="104" height="64" rx="4" fill="#090d14"/>
-    <!-- Simulated Virtual Display Grid -->
-    <rect x="-46" y="-26" width="44" height="52" rx="3" fill="url(#displayGrad)" fill-opacity="0.25" stroke="#14b8a6" stroke-width="1.2"/>
-    <rect x="2" y="-26" width="44" height="24" rx="3" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8" stroke-width="1.2"/>
-    <rect x="2" y="2" width="44" height="24" rx="3" fill="#f97316" fill-opacity="0.2" stroke="#f97316" stroke-width="1.2"/>
-    <!-- Stand & Base -->
-    <path d="M-10 40 L10 40 L14 54 L-14 54 Z" fill="#1c232e"/>
-    <rect x="-24" y="54" width="48" height="4" rx="2" fill="#14b8a6"/>
-    <circle cx="44" cy="-22" r="3" fill="#14b8a6"/>
+  <!-- Inner subtle border highlight -->
+  <rect x="21" y="21" width="214" height="214" rx="49" ry="49" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.8" />
+
+  <!-- Studio Display Shadow Group -->
+  <g filter="url(#displayShadow)">
+    <!-- Stand Neck -->
+    <path d="M 116 168 L 140 168 L 144 190 L 112 190 Z" fill="url(#standGrad)" />
+    <!-- Stand Foot Base -->
+    <rect x="96" y="190" width="64" height="5" rx="2.5" ry="2.5" fill="url(#standGrad)" />
+    <rect x="96" y="190" width="64" height="1.5" rx="0.75" ry="0.75" fill="#f1f5f9" opacity="0.8" />
+
+    <!-- Monitor Outer Body -->
+    <rect x="42" y="58" width="172" height="114" rx="12" ry="12" fill="url(#monitorFrame)" stroke="#334155" stroke-width="1.5" />
   </g>
 
-  <!-- Brand Typography -->
-  <text x="128" y="180" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="800" fill="#f8fafc" letter-spacing="-0.5">
-    Zen<tspan fill="#14b8a6">Disp</tspan>
-  </text>
+  <!-- Screen Bezel & Display Surface -->
+  <g transform="translate(42, 58)">
+    <!-- Inner Screen Display Area (164 x 106) -->
+    <rect x="4" y="4" width="164" height="106" rx="8" ry="8" fill="url(#screenGlass)" />
 
-  <!-- Tagline Pill -->
-  <text x="128" y="204" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#94a3b8" letter-spacing="1">
-    MACOS VIRTUAL DISPLAYS
-  </text>
+    <!-- Left Virtual Display Tile (60% split) -->
+    <rect x="6" y="6" width="94" height="102" rx="6" ry="6" fill="#38bdf8" fill-opacity="0.10" />
+    <!-- Left Tile Header Bar -->
+    <rect x="10" y="10" width="40" height="3" rx="1.5" fill="#38bdf8" opacity="0.6" />
+    <!-- Left Tile Window Content Lines -->
+    <rect x="10" y="18" width="64" height="2" rx="1" fill="#94a3b8" opacity="0.3" />
+    <rect x="10" y="24" width="50" height="2" rx="1" fill="#94a3b8" opacity="0.3" />
+    <!-- Zen Ensō Minimalist Ring in Left Pane -->
+    <circle cx="53" cy="62" r="16" fill="none" stroke="url(#cyanAccent)" stroke-width="3" stroke-linecap="round" stroke-dasharray="80 18" transform="rotate(-30 53 62)" />
+    <circle cx="53" cy="62" r="4" fill="#38bdf8" />
 
-  <!-- Scaling Pill Badges -->
-  <text x="128" y="226" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="600" fill="#14b8a6" letter-spacing="1.5">
-    [1x • 2x • 3x HiDPI]
-  </text>
+    <!-- Right Virtual Display Tile (40% split) -->
+    <rect x="106" y="6" width="60" height="102" rx="6" ry="6" fill="#64748b" fill-opacity="0.12" />
+    <!-- Right Tile Header Bar -->
+    <rect x="110" y="10" width="30" height="3" rx="1.5" fill="#94a3b8" opacity="0.5" />
+    <!-- Right Tile Content Preview Blocks -->
+    <rect x="110" y="20" width="48" height="28" rx="3" fill="#334155" opacity="0.4" />
+    <rect x="110" y="54" width="48" height="20" rx="3" fill="#334155" opacity="0.3" />
+
+    <!-- Interactive Draggable Divider Line -->
+    <rect x="101" y="6" width="3" height="102" rx="1.5" fill="url(#cyanAccent)" />
+    <!-- Draggable Handle Pill in Divider -->
+    <rect x="100" y="50" width="5" height="14" rx="2.5" fill="#ffffff" />
+    <rect x="101.5" y="54" width="2" height="6" rx="1" fill="#0284c7" />
+
+    <!-- Subtle Screen Glass Glare -->
+    <path d="M 6 6 L 168 6 L 120 40 L 6 40 Z" fill="#ffffff" opacity="0.05" />
+  </g>
 </svg>

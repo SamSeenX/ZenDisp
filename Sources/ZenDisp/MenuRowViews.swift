@@ -46,7 +46,7 @@ final class MenuGroupRow: NSView {
     private var onDeleteBlock: ((Int) -> Void)?
     private var tagIndex: Int = 0
     
-    init(group: LayoutGroup, index: Int, onLaunch: @escaping (Int) -> Void, onDelete: @escaping (Int) -> Void) {
+    init(template: SplitTemplate, index: Int, onLaunch: @escaping (Int) -> Void, onDelete: @escaping (Int) -> Void) {
         super.init(frame: NSRect(x: 0, y: 0, width: 316, height: 30))
         self.onLaunchBlock = onLaunch
         self.onDeleteBlock = onDelete
@@ -58,14 +58,14 @@ final class MenuGroupRow: NSView {
         heightAnchor.constraint(equalToConstant: 30).isActive = true
         
         let icon = NSImageView(frame: NSRect(x: 8, y: 6, width: 18, height: 18))
-        icon.image = NSImage(systemSymbolName: "square.grid.2x2.fill", accessibilityDescription: nil)
+        icon.image = NSImage(systemSymbolName: "rectangle.split.2x1.fill", accessibilityDescription: nil)
         icon.contentTintColor = NSColor(red: 0.44, green: 0.78, blue: 1.0, alpha: 1.0)
         addSubview(icon)
         
-        let name = NSTextField(labelWithString: group.name)
+        let name = NSTextField(labelWithString: template.name)
         name.font = NSFont.systemFont(ofSize: 11, weight: .semibold)
         name.textColor = .white
-        name.frame = NSRect(x: 32, y: 6, width: index >= 2 ? 224 : 245, height: 18)
+        name.frame = NSRect(x: 32, y: 6, width: index >= 3 ? 224 : 245, height: 18)
         addSubview(name)
         
         let btn = NSButton(image: NSImage(systemSymbolName: "play.circle.fill", accessibilityDescription: "Launch")!, target: self, action: #selector(launchClicked))
@@ -73,15 +73,15 @@ final class MenuGroupRow: NSView {
         btn.isBordered = false
         btn.contentTintColor = NSColor(red: 0.44, green: 0.78, blue: 1.0, alpha: 1.0)
         btn.toolTip = "Launch"
-        btn.frame = NSRect(x: index >= 2 ? 260 : 286, y: 4, width: 22, height: 22)
+        btn.frame = NSRect(x: index >= 3 ? 260 : 286, y: 4, width: 22, height: 22)
         addSubview(btn)
         
-        if index >= 2 {
+        if index >= 3 {
             let del = NSButton(image: NSImage(systemSymbolName: "trash.circle.fill", accessibilityDescription: "Delete")!, target: self, action: #selector(deleteClicked))
             del.bezelStyle = .inline
             del.isBordered = false
             del.contentTintColor = NSColor.systemRed
-            del.toolTip = "Delete Layout"
+            del.toolTip = "Delete Template"
             del.frame = NSRect(x: 286, y: 4, width: 22, height: 22)
             addSubview(del)
         }
