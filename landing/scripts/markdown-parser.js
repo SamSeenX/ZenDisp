@@ -62,17 +62,22 @@ export function renderMarkdown(markdown) {
   // Links
   html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/gim, '<a href="$2">$1</a>');
 
-  // Unordered list items
-  html = html.replace(/^\s*-\s+(.*$)/gim, '<li>$1</li>');
-  html = html.replace(/(<li>[\s\S]*?<\/li>)/g, '<ul>$1</ul>');
-  html = html.replace(/<\/ul>\s*<ul>/g, '');
+  // Unordered list items (supports both - and * bullets)
+  html = html.replace(/^\s*[-*]\s+(.*$)/gim, '<li>$1</li>');
+  html = html.replace(/((?:<li>.*<\/li>\n*)+)/gim, '\n\n<ul>\n$1</ul>\n\n');
 
   // Paragraphs
   const blocks = html.split(/\n{2,}/);
   const formattedBlocks = blocks.map(block => {
     const trimmed = block.trim();
     if (!trimmed) return '';
-    if (trimmed.startsWith('<h') || trimmed.startsWith('<ul') || trimmed.startsWith('<li') || trimmed.startsWith('<picture')) {
+    if (
+      trimmed.startsWith('<h') ||
+      trimmed.startsWith('<ul') ||
+      trimmed.startsWith('</ul') ||
+      trimmed.startsWith('<li') ||
+      trimmed.startsWith('<picture')
+    ) {
       return trimmed;
     }
     return `<p>${trimmed.replace(/\n/g, '<br>')}</p>`;
