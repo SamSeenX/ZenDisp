@@ -38,12 +38,21 @@ export function renderMarkdown(markdown) {
   html = html.replace(/^## (.*$)/gim, '<h2>$1</h2>');
   html = html.replace(/^# (.*$)/gim, '<h1>$1</h1>');
 
+  // Multi-line Fenced Code Blocks (```code```)
+  html = html.replace(/```(?:[a-zA-Z0-9_-]+)?\r?\n([\s\S]*?)```/gim, (match, code) => {
+    const escaped = code
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+    return `\n\n<pre><code>${escaped.trim()}</code></pre>\n\n`;
+  });
+
   // Bold & Italic
   html = html.replace(/\*\*(.*?)\*\*/gim, '<strong>$1</strong>');
   html = html.replace(/\*(.*?)\*/gim, '<em>$1</em>');
 
   // Inline Code
-  html = html.replace(/`([^`]+)`/gim, '<code>$1</code>');
+  html = html.replace(/`([^`\n]+)`/gim, '<code>$1</code>');
 
   // Images - converts local /images/ paths to high-efficiency picture markup
   html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/gim, (match, alt, src) => {
@@ -76,7 +85,8 @@ export function renderMarkdown(markdown) {
       trimmed.startsWith('<ul') ||
       trimmed.startsWith('</ul') ||
       trimmed.startsWith('<li') ||
-      trimmed.startsWith('<picture')
+      trimmed.startsWith('<picture') ||
+      trimmed.startsWith('<pre')
     ) {
       return trimmed;
     }
