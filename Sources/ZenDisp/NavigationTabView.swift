@@ -39,18 +39,27 @@ public final class NavigationTabView: NSView {
         
         let c3 = makeNavCard(
             y: 196,
-            iconName: "hand.draw",
-            title: "Trackpad Gestures & Click Snap",
-            sub: "Click inside PiP to teleport cursor. Three-finger swipe Spaces auto-releases.",
-            badge: "Space Swipe / Click"
+            iconName: "cursorarrow.motionlines",
+            title: "Warp Mouse to Virtual Display",
+            sub: "Instantly warps mouse to active virtual display (or 1..N by index)",
+            badge: "⌃  ⌥  W  /  ⌃ ⌥ 1..9"
         )
         addSubview(c3)
+
+        let c4 = makeNavCard(
+            y: 278,
+            iconName: "xmark.circle",
+            title: "Exit Full Screen & Dismiss HUD",
+            sub: "Escape exits full screen; Option + D toggles HUD overlay",
+            badge: "⎋  /  ⌥  D"
+        )
+        addSubview(c4)
         
         let secBtn = NSButton(title: "Open Screen Recording Permissions...", target: self, action: #selector(openSecuritySettings))
         secBtn.bezelStyle = .rounded
         secBtn.image = NSImage(systemSymbolName: "lock.shield", accessibilityDescription: nil)
         secBtn.imagePosition = .imageLeading
-        secBtn.frame = NSRect(x: 10, y: 286, width: 300, height: 32)
+        secBtn.frame = NSRect(x: 10, y: 360, width: 300, height: 32)
         addSubview(secBtn)
     }
     
