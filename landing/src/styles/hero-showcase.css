@@ -1,24 +1,23 @@
-/* Hero Section & macOS Desktop Frame Styling */
+/* Modern Hero Section & Spec Highlight Badges */
 
 .hero {
-  padding: 4.5rem 0 3rem;
+  padding: 5rem 0 3.5rem;
   text-align: center;
   position: relative;
 }
 
 .hero-glow-backdrop {
   position: absolute;
-  top: 8%;
+  top: 5%;
   left: 50%;
   transform: translateX(-50%);
-  width: 80%;
-  max-width: 850px;
-  height: 420px;
-  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-  filter: blur(60px);
+  width: 90%;
+  max-width: 900px;
+  height: 480px;
+  background: radial-gradient(circle at 50% 30%, rgba(34, 197, 94, 0.16) 0%, rgba(56, 189, 248, 0.1) 40%, transparent 70%);
+  filter: blur(70px);
   z-index: 0;
   pointer-events: none;
-  opacity: 0.6;
 }
 
 .hero-content {
@@ -27,78 +26,73 @@
 }
 
 .hero h1 {
-  font-size: clamp(2.4rem, 5.2vw, 4rem);
+  font-size: clamp(2.5rem, 6vw, 4.2rem);
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 1.08;
-  margin-bottom: 1.2rem;
-  background: linear-gradient(180deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+  margin-bottom: 1.4rem;
+  background: linear-gradient(180deg, var(--text-primary) 20%, var(--text-secondary) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.hero p {
-  font-size: 1.18rem;
+.hero p.hero-lead {
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
   color: var(--text-secondary);
-  max-width: 660px;
+  max-width: 680px;
   margin: 0 auto 2.2rem;
   line-height: 1.6;
 }
 
-/* macOS Interactive Desktop Canvas */
-.mac-desktop-frame {
-  margin: 2.5rem auto 0;
-  max-width: 960px;
-  background: var(--bg-surface);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--card-shadow), 0 20px 50px rgba(0, 0, 0, 0.35);
-  overflow: hidden;
-  position: relative;
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
 }
 
-.mac-menu-bar {
+.btn-download-hero {
+  background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+  color: #ffffff !important;
+  font-weight: 700;
+  padding: 0.85rem 1.85rem;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 18px rgba(34, 197, 94, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.btn-download-hero:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(34, 197, 94, 0.45);
+}
+
+/* Trust & Hardware Pills */
+.hero-badges-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
-  border-bottom: 1px solid var(--glass-border);
-  padding: 0.5rem 1rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.82rem;
-  font-weight: 500;
-}
-
-.mac-menu-left,
-.mac-menu-right {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.mac-menu-item {
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
   color: var(--text-secondary);
 }
 
-.mac-menu-brand {
-  color: var(--text-primary);
-  font-weight: 700;
-}
-
-.mac-desktop-body {
-  padding: 2rem;
-  min-height: 480px;
-  display: grid;
-  grid-template-columns: 340px 1fr;
-  gap: 2rem;
-  align-items: center;
-  background: radial-gradient(circle at top right, rgba(34, 197, 94, 0.05), transparent 60%),
-              radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.04), transparent 60%);
-}
-
-@media (max-width: 820px) {
-  .mac-desktop-body {
-    grid-template-columns: 1fr;
-    padding: 1.25rem;
-  }
+.hero-chip-icon {
+  color: var(--accent);
 }

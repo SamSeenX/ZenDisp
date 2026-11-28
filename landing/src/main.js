@@ -1,5 +1,4 @@
 import { themeManager } from './core/theme-manager.js';
-import { initHeroPlayground } from './core/hero-playground.js';
 
 function initMobileMenu() {
   const menuBtn = document.getElementById('mobile-menu-btn');
@@ -49,5 +48,4 @@ document.addEventListener('DOMContentLoaded', () => {
   themeManager.init();
   initMobileMenu();
   initCopyButtons();
-  initHeroPlayground();
 });
