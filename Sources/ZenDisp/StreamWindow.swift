@@ -2,6 +2,7 @@ import Cocoa
 
 public final class StreamWindowController: NSWindowController, NSWindowDelegate {
     public let displayID: CGDirectDisplayID
+    public let screenIndex: Int
     private let streamView: StreamView
     private let hudOverlay: StreamHUDOverlayView
     private let storageKey: String
@@ -9,6 +10,7 @@ public final class StreamWindowController: NSWindowController, NSWindowDelegate 
     
     public init(displayID: CGDirectDisplayID, title: String, width: UInt = 1920, height: UInt = 1080, index: Int, storageKey: String = "") {
         self.displayID = displayID
+        self.screenIndex = index
         self.storageKey = storageKey
         let isPortrait = height > width
         let w: CGFloat = isPortrait ? 380 : (width * 2 == height * 3 ? 640 : 720)
@@ -68,7 +70,7 @@ public final class StreamWindowController: NSWindowController, NSWindowDelegate 
 
     private func startCursorTracking() {
         trackingTimer?.invalidate()
-        trackingTimer = Timer.scheduledTimer(withTimeInterval: 0.35, repeats: true) { [weak self] _ in
+        trackingTimer = Timer.scheduledTimer(withTimeInterval: 0.20, repeats: true) { [weak self] _ in
             self?.checkCursorState()
         }
     }
@@ -76,13 +78,16 @@ public final class StreamWindowController: NSWindowController, NSWindowDelegate 
     private func checkCursorState() {
         guard let win = window, win.isVisible else { return }
         let bounds = CGDisplayBounds(displayID)
-        let p = NSEvent.mouseLocation
-        let screenH = NSScreen.main?.frame.height ?? 768
-        let flippedCursor = CGPoint(x: p.x, y: screenH - p.y)
-        let isOutside = !bounds.contains(flippedCursor)
+        let cursorLoc = CGEvent(source: nil)?.location ?? .zero
+        let isOutside = !bounds.contains(cursorLoc)
         let isFS = win.styleMask.contains(.fullScreen)
         let total = VirtualDisplayManager.shared.activeCount
-        hudOverlay.updateState(isFullScreen: isFS, isCursorOutside: isOutside, totalVirtualScreens: total)
+        hudOverlay.updateState(
+            isFullScreen: isFS,
+            isCursorOutside: isOutside,
+            screenNumber: screenIndex + 1,
+            totalScreens: total
+        )
     }
     
     public func closeStream() {

@@ -7,7 +7,8 @@ public final class StreamHUDOverlayView: NSView {
     private let stack = NSStackView()
     private let fullScreenRow = NSStackView()
     private let warpRow = NSStackView()
-    private let warpMultiRow = NSStackView()
+    private let warpBadge = NSTextField(labelWithString: "")
+    private let warpLabel = NSTextField(labelWithString: "")
     private let dismissRow = NSStackView()
     public private(set) var isManuallyDismissed = false
 
@@ -52,13 +53,11 @@ public final class StreamHUDOverlayView: NSView {
         ])
 
         configureRow(fullScreenRow, key: "⎋ / ⌃⌘F", label: "Exit Full Screen")
-        configureRow(warpRow, key: "⌃⌥W", label: "Warp Mouse to Center")
-        configureRow(warpMultiRow, key: "⌃⌥1..N", label: "Warp to Screen N")
-        configureRow(dismissRow, key: "⌥D", label: "Dismiss Instructions")
+        configureDynamicWarpRow()
+        configureRow(dismissRow, key: "⌥D", label: "Dismiss HUD")
 
         stack.addArrangedSubview(fullScreenRow)
         stack.addArrangedSubview(warpRow)
-        stack.addArrangedSubview(warpMultiRow)
         stack.addArrangedSubview(dismissRow)
     }
 
@@ -84,7 +83,27 @@ public final class StreamHUDOverlayView: NSView {
         row.addArrangedSubview(descLabel)
     }
 
-    public func updateState(isFullScreen: Bool, isCursorOutside: Bool, totalVirtualScreens: Int) {
+    private func configureDynamicWarpRow() {
+        warpRow.orientation = .horizontal
+        warpRow.spacing = 8
+        warpRow.alignment = .centerY
+
+        warpBadge.font = NSFont.monospacedSystemFont(ofSize: 10.5, weight: .bold)
+        warpBadge.textColor = NSColor(red: 0.08, green: 0.72, blue: 0.65, alpha: 1.0)
+        warpBadge.wantsLayer = true
+        warpBadge.layer?.backgroundColor = NSColor(white: 0.12, alpha: 0.85).cgColor
+        warpBadge.layer?.cornerRadius = 4
+        warpBadge.layer?.borderWidth = 0.5
+        warpBadge.layer?.borderColor = NSColor(white: 1.0, alpha: 0.2).cgColor
+
+        warpLabel.font = NSFont.systemFont(ofSize: 11, weight: .medium)
+        warpLabel.textColor = NSColor(white: 0.9, alpha: 1.0)
+
+        warpRow.addArrangedSubview(warpBadge)
+        warpRow.addArrangedSubview(warpLabel)
+    }
+
+    public func updateState(isFullScreen: Bool, isCursorOutside: Bool, screenNumber: Int, totalScreens: Int) {
         guard !isManuallyDismissed else {
             isHidden = true
             return
@@ -92,19 +111,26 @@ public final class StreamHUDOverlayView: NSView {
 
         fullScreenRow.isHidden = !isFullScreen
         warpRow.isHidden = !isCursorOutside
-        warpMultiRow.isHidden = !(isCursorOutside && totalVirtualScreens > 1)
+
+        if totalScreens > 1 {
+            warpBadge.stringValue = " ⌃⌥\(screenNumber) "
+            warpLabel.stringValue = "Warp to Screen \(screenNumber)"
+        } else {
+            warpBadge.stringValue = " ⌃⌥W "
+            warpLabel.stringValue = "Warp to Center"
+        }
 
         let shouldShow = isFullScreen || isCursorOutside
         if shouldShow {
             if isHidden || alphaValue == 0 {
                 isHidden = false
                 NSAnimationContext.runAnimationGroup { ctx in
-                    ctx.duration = 0.25
+                    ctx.duration = 0.20
                     self.animator().alphaValue = 1.0
                 }
             }
         } else {
-            fadeOut(duration: 0.25)
+            fadeOut(duration: 0.20)
         }
     }
 
