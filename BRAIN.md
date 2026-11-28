@@ -21,3 +21,4 @@ ZenDisp is a native Swift menu bar application for macOS 13+ (Ventura and newer)
 * Custom Layout Snapshots: Dynamic layout capture serializes active virtual monitors, their DPI states, and exact window coordinates into persistent LayoutGroups.
 * Multi-Density Scale Architecture: Supports 1x Standard (110 DPI), 2x Retina HiDPI (220 DPI), and 3x Ultra HiDPI (330 DPI) with proportional framebuffer backing stores and live in-place hot-reloading.
 * Ad-hoc or local trusted keychain certificate code signing and manual bundle structure via `scripts/build_app.sh` allowing direct CLI compilation without requiring Xcode GUI.
+* Static Landing Architecture (`landing/`): Built with VanillaSSG on Vite 6. Ships zero hydration overhead, compact 1:1 square OpenGraph preview (256x256 PNG under 5KB), and full SEO schema ready for Cloudflare Pages edge hosting.

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Aspect Ratios and Multi Density HiDPI Scaling | ZenDisp</title>
+  <meta name="description" content="Learn how ZenDisp provides crystal sharp text rendering with 1x Standard, 2x Retina, and 3x Ultra HiDPI scaling modes.">
+    <!-- Search Engine Directives -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+
+  <!-- Canonical & OpenGraph -->
+  <meta property="og:site_name" content="ZenDisp">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Custom Aspect Ratios and Multi Density HiDPI Scaling | ZenDisp">
+  <meta property="og:description" content="Learn how ZenDisp provides crystal sharp text rendering with 1x Standard, 2x Retina, and 3x Ultra HiDPI scaling modes.">
+  <meta property="og:url" content="https://zendisp.samseen.dev/items/aspect-ratios-and-scaling.html">
+  <meta property="og:image" content="https://zendisp.samseen.dev/og-thumbnail.png">
+  <meta property="og:image:width" content="256">
+  <meta property="og:image:height" content="256">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="ZenDisp Emblem">
+
+  <!-- Twitter Compact Card (Side-by-Side Thumbnail) -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Custom Aspect Ratios and Multi Density HiDPI Scaling | ZenDisp">
+  <meta name="twitter:description" content="Learn how ZenDisp provides crystal sharp text rendering with 1x Standard, 2x Retina, and 3x Ultra HiDPI scaling modes.">
+  <meta name="twitter:image" content="https://zendisp.samseen.dev/og-thumbnail.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script>(function(){var s=localStorage.getItem('vanilla_app_theme');if(s==='dark'){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <link rel="canonical" href="https://zendisp.samseen.dev/items/aspect-ratios-and-scaling.html">
+
+  <!-- Agentic Resource Discovery & LLM Directives -->
+  <link rel="ard" type="application/json" href="https://zendisp.samseen.dev/.well-known/ard.json">
+  <link rel="alternate" type="text/plain" href="https://zendisp.samseen.dev/llms.txt" title="LLM Content Manifest">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Custom Aspect Ratios and Multi Density HiDPI Scaling",
+  "description": "Learn how ZenDisp provides crystal sharp text rendering with 1x Standard, 2x Retina, and 3x Ultra HiDPI scaling modes.",
+  "datePublished": "2026-11-28",
+  "mainEntityOfPage": "https://zendisp.samseen.dev/items/aspect-ratios-and-scaling/",
+  "author": {
+    "@type": "Organization",
+    "name": "ZenDisp Team"
+  },
+  "wordCount": 215,
+  "timeRequired": "PT2M"
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://zendisp.samseen.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://zendisp.samseen.dev/items/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Custom Aspect Ratios and Multi Density HiDPI Scaling",
+      "item": "https://zendisp.samseen.dev/items/aspect-ratios-and-scaling/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <header class="site-header">
+  <div class="header-container">
+    <a href="/" class="brand-logo" aria-label="ZenDisp Home">
+      <span class="logo-icon">🖥️</span>
+      <span class="logo-text">ZenDisp</span>
+    </a>
+    <nav id="site-nav" class="site-nav" aria-label="Main Navigation"><ul class="nav-list">
+        <li><a href="/" class="nav-link">Home</a></li>
+        <li><a href="/#features" class="nav-link">Features</a></li>
+        <li><a href="/items/" class="nav-link active" aria-current="page">Docs</a></li>
+        <li><a href="/#shortcuts" class="nav-link">Shortcuts</a></li>
+        <li><a href="/changelog.html" class="nav-link">Changelog</a></li>
+        <li><a href="/about.html" class="nav-link">About</a></li>
+        <li><a href="https://github.com/SamSeenX/ZenDisp" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+      </ul></nav>
+    <div class="header-actions">
+      <a href="https://github.com/SamSeenX/ZenDisp/releases/latest/download/ZenDisp.dmg" class="header-download-btn" aria-label="Download ZenDisp DMG">
+        <span>Download DMG</span>
+      </a>
+      <button id="theme-toggle-btn" class="theme-toggle" aria-label="Toggle theme">🌙</button>
+      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </div>
+</header>
+  <main class="container">
+    <article class="page-header">
+      <div style="display: flex; gap: 0.75rem; align-items: center; margin-bottom: 0.5rem;">
+        <span class="badge" style="color: var(--accent); font-weight: 600; text-transform: uppercase; font-size: 0.85rem;">Display Engineering</span>
+        <span style="color: var(--text-secondary); font-size: 0.85rem;">•</span>
+        <span style="color: var(--text-secondary); font-size: 0.85rem;">2 min read</span>
+      </div>
+      <h1>Custom Aspect Ratios and Multi Density HiDPI Scaling</h1>
+      <p style="color: var(--text-secondary);">Super sampling at 1x, 2x Retina, and 3x Ultra HiDPI across 16:9, 16:10, 3:2, and 9:16.</p>
+    </article>
+    <div class="prose">
+      <p>Screen real estate is only useful when text and interface elements remain razor sharp. ZenDisp delivers precision resolution scaling for any productivity workflow.</p>
+<h2>Density Modes Explained</h2>
+<p>ZenDisp supports three distinct framebuffer density profiles:</p>
+<p>* <strong>1x Standard (110 DPI)</strong>: Optimal for compact setups, lightweight mirroring, and minimal GPU memory usage.<br>* <strong>2x Retina HiDPI (220 DPI)</strong>: The macOS standard for crisp typography, retina rendering, and clean UI elements. Backing stores are rendered at double resolution (for example 3840x2160 for a 1080p target).<br>* <strong>3x Ultra HiDPI (330 DPI)</strong>: Extreme super sampling mode designed for ultra dense text work, code inspection, and 4K or 5K display emulation.</p>
+<p>``<code><br>+------------------------------------------------------+<br>| 1x Standard  : 1920 x 1080 Backing Store (110 DPI)  |<br>| 2x Retina    : 3840 x 2160 Backing Store (220 DPI)  |<br>| 3x Ultra     : 5760 x 3240 Backing Store (330 DPI)  |<br>+------------------------------------------------------+<br></code>``</p>
+<h2>Tailored Aspect Ratios</h2>
+<p>ZenDisp includes presets tailored for developer, designer, and content creator workflows:</p>
+<p>* <strong>16:9 Modern Widescreen</strong>: 1920x1080 and 2560x1440 for standard media and app testing.<br>* <strong>16:10 Productivity</strong>: 1920x1200 and 2560x1600 matching MacBook Pro native screen proportions.<br>* <strong>3:2 Developer Suite</strong>: 2160x1440 offering extra vertical lines for IDEs and code navigation.<br>* <strong>9:16 Tall Mobile Portrait</strong>: 1080x1920 for mobile app emulation, responsive testing, and documentation reading.</p>
+      <p style="margin-top: 2rem;"><a href="/items/" class="btn btn-secondary">&larr; Back to Documentation</a></p>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <div class="footer-logo">🖥️ ZenDisp</div>
+      <p class="footer-tagline">High performance native macOS virtual display manager with zero latency streaming.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer Navigation">
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul><li><a href="/">Overview</a></li><li><a href="/#features">Features</a></li><li><a href="/#shortcuts">Keyboard Shortcuts</a></li><li><a href="https://github.com/SamSeenX/ZenDisp/releases/latest/download/ZenDisp.dmg">Download ZenDisp.dmg</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul><li><a href="/items/">Documentation</a></li><li><a href="/changelog.html">Changelog</a></li><li><a href="/about.html">About & Architecture</a></li><li><a href="https://github.com/SamSeenX/ZenDisp" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul><li><a href="/privacy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms of Service</a></li><li><a href="https://github.com/SamSeenX/ZenDisp/issues" target="_blank" rel="noopener noreferrer">Report Issue ↗</a></li></ul>
+      </div>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 ZenDisp by SamSeen. Released under MIT License for macOS 13.0 and newer.</p>
+  </div>
+</footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

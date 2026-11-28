@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>ZenDisp Feed</title>
+    <link>https://zendisp.samseen.dev</link>
+    <description>Latest content and architecture updates from ZenDisp.</description>
+    <atom:link href="https://zendisp.samseen.dev/feed.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sat, 28 Nov 2026 14:13:47 GMT</lastBuildDate>
+    <item>
+      <title><![CDATA[Custom Aspect Ratios and Multi Density HiDPI Scaling]]></title>
+      <link>https://zendisp.samseen.dev/items/aspect-ratios-and-scaling/</link>
+      <guid>https://zendisp.samseen.dev/items/aspect-ratios-and-scaling/</guid>
+      <description><![CDATA[Learn how ZenDisp provides crystal sharp text rendering with 1x Standard, 2x Retina, and 3x Ultra HiDPI scaling modes.]]></description>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title><![CDATA[Multi Display Layout Groups and Cursor Rescue Shortcuts]]></title>
+      <link>https://zendisp.samseen.dev/items/layout-groups-and-shortcuts/</link>
+      <guid>https://zendisp.samseen.dev/items/layout-groups-and-shortcuts/</guid>
+      <description><![CDATA[Master ZenDisp layout snapshots, 1-click workspace restoration, and essential global keyboard shortcuts.]]></description>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title><![CDATA[macOS Virtual Displays with Zero Copy Streaming]]></title>
+      <link>https://zendisp.samseen.dev/items/virtual-displays/</link>
+      <guid>https://zendisp.samseen.dev/items/virtual-displays/</guid>
+      <description><![CDATA[Discover how ZenDisp renders zero latency virtual displays on Apple Silicon and Intel Macs with zero copy IOSurface pipelines.]]></description>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>
