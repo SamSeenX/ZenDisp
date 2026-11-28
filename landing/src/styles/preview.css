@@ -1,0 +1,114 @@
+/* Simulated Screen Canvas Preview, Preset Rows, and Toast */
+
+.sim-screen-preview {
+  background: #090d14;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.8);
+  transition: all 0.3s ease;
+}
+
+.sim-screen-preview.is-off {
+  background: #040508;
+  opacity: 0.45;
+}
+
+.sim-screen-preview.is-off .sim-screen-meta {
+  display: none;
+}
+
+.sim-screen-off-msg {
+  display: none;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.sim-screen-preview.is-off .sim-screen-off-msg {
+  display: block;
+}
+
+.sim-screen-meta {
+  text-align: center;
+}
+
+.sim-screen-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.4rem;
+}
+
+.sim-screen-res {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--accent);
+}
+
+.sim-screen-density {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* Preset Rows */
+.sim-preset-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.6rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.4rem;
+  font-size: 0.8rem;
+}
+
+.demo-preset-launch {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.demo-preset-launch:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+/* Toast simulation */
+.demo-toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 0.75rem 1.4rem;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease;
+  z-index: 1000;
+}
+
+.demo-toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
