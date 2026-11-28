@@ -67,84 +67,85 @@
     <section class="hero">
       <div class="hero-glow-backdrop"></div>
       <div class="hero-content">
-        <div class="status-pill"><span class="status-dot"></span><span>APPLE SILICON & INTEL • MACOS 13+ • RELEASE V0.6.1</span></div>
-        <h1>Virtual displays engineered for macOS.</h1>
-        <p>Zero latency 60fps streaming, 3x Retina HiDPI supersampling, and Picture in Picture previews. Pure native Swift with zero third party kernel extensions.</p>
+        <div class="status-pill"><span class="status-dot"></span><span>APPLE SILICON & INTEL • MACOS 13+ • RELEASE V0.6.3</span></div>
+        <h1>More screen space. Zero latency. Pure native Mac.</h1>
+        <p class="hero-lead">Instantly spawn hardware-accelerated <a href="/items/virtual-displays/" class="cross-ref-link" title="Explore undefined">virtual displays</a> on macOS with 60fps zero-copy streaming, 3x Retina HiDPI supersampling, and floating PiP overlays. No dummy plugs, no kernel extensions.</p>
         <div class="hero-actions">
-          <a href="https://github.com/SamSeenX/ZenDisp/releases/latest/download/ZenDisp.dmg" class="btn btn-primary" aria-label="Download ZenDisp DMG"><span>⬇ Download ZenDisp v0.6.1 DMG</span></a>
+          <a href="https://github.com/SamSeenX/ZenDisp/releases/latest/download/ZenDisp.dmg" class="btn btn-download-hero" aria-label="Download ZenDisp DMG"><span>⬇ Download ZenDisp v0.6.3 DMG</span></a>
           <a href="https://github.com/SamSeenX/ZenDisp" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><span>GitHub Source ↗</span></a>
         </div>
         <div class="terminal-card">
           <div class="terminal-header"><span>DIRECT RELEASE BINARY</span><span class="terminal-prompt-tag">CURL</span></div>
-          <div class="terminal-body">
-            <div class="terminal-code"><span class="terminal-prompt-symbol">$</span><span id="copy-cmd-text">curl -LO https://github.com/SamSeenX/ZenDisp/releases/latest/download/ZenDisp.dmg</span></div>
-            <button id="copy-cmd-btn" class="copy-btn" aria-label="Copy download command">Copy</button>
-          </div>
+          <div class="terminal-body"><div class="terminal-code"><span class="terminal-prompt-symbol">$</span><span id="copy-cmd-text">curl -LO https://github.com/SamSeenX/ZenDisp/releases/latest/download/ZenDisp.dmg</span></div><button id="copy-cmd-btn" class="copy-btn" aria-label="Copy download command">Copy</button></div>
         </div>
-      </div>
-
-      <!-- macOS Interactive Desktop Simulator -->
-      <div class="mac-desktop-frame">
-        <div class="mac-menu-bar">
-          <div class="mac-menu-left"><span></span><span class="mac-menu-brand">ZenDisp</span><span class="mac-menu-item">Control</span></div>
-          <div class="mac-menu-right"><span id="demo-display-status" style="color: var(--accent);">Connected (60 FPS)</span><span>🖥️</span><span>10:42 AM</span></div>
-        </div>
-        <div class="mac-desktop-body">
-          <div class="sim-popover">
-            <div class="sim-popover-header"><span>ZenDisp Control</span><span>⚙️</span></div>
-            <div class="sim-active-card">
-              <div class="sim-card-top"><div class="sim-card-title"><span class="sim-status-dot"></span><span>Virtual Display #1</span></div><div id="demo-power-toggle" class="sim-switch is-active" title="Toggle Display Power"></div></div>
-              <div style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.4rem;">Framebuffer Density Profile</div>
-              <div class="sim-scale-group"><div class="demo-scale-pill" data-scale="1x">1x Standard</div><div class="demo-scale-pill active" data-scale="2x">2x Retina</div><div class="demo-scale-pill" data-scale="3x">3x Ultra</div></div>
-            </div>
-            <div style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.4rem; text-transform: uppercase;">Aspect Ratio Presets</div>
-            <div class="sim-preset-row"><span>16:9 Widescreen (1080p)</span><button class="demo-preset-launch" data-preset="16:9">Launch</button></div>
-            <div class="sim-preset-row"><span>16:10 Productivity (1200p)</span><button class="demo-preset-launch" data-preset="16:10">Launch</button></div>
-            <div class="sim-preset-row"><span>3:2 Coding Suite (1440p)</span><button class="demo-preset-launch" data-preset="3:2">Launch</button></div>
-            <div class="sim-preset-row"><span>9:16 Tall Portrait (1080p)</span><button class="demo-preset-launch" data-preset="9:16">Launch</button></div>
-            <div style="display: flex; gap: 0.4rem; margin-top: 0.75rem;"><button id="demo-release-btn" class="demo-preset-launch" style="flex: 1;">Release Cursor ⌃⎋</button><button id="demo-panic-btn" class="demo-preset-launch" style="flex: 1; border-color: var(--accent-secondary); color: var(--accent-secondary);">Panic Reset ⌥⌘⌃R</button></div>
-          </div>
-          <div id="demo-screen-canvas" class="sim-screen-preview">
-            <div class="sim-screen-meta"><div class="sim-screen-title">Active Virtual Framebuffer</div><div id="demo-screen-res" class="sim-screen-res">1920 × 1080 (3840 × 2160 Backing Store)</div><div id="demo-screen-density" class="sim-screen-density">2x Retina (220 DPI)</div></div>
-            <div class="sim-screen-off-msg">Display Powered Off</div>
-          </div>
+        <div class="hero-badges-row">
+          <div class="hero-chip"><span class="hero-chip-icon">⚡</span><span>Zero Kernel Extensions</span></div>
+          <div class="hero-chip"><span class="hero-chip-icon">🖥️</span><span>Hardware Synced 60 FPS</span></div>
+          <div class="hero-chip"><span class="hero-chip-icon">📦</span><span>&lt;30 MB Memory Footprint</span></div>
+          <div class="hero-chip"><span class="hero-chip-icon">✨</span><span>100% Free & Open Source</span></div>
         </div>
       </div>
     </section>
 
-    <!-- Spec Ledger -->
-    <section class="spec-ledger">
-      <div class="spec-cell"><div class="spec-value">&lt;30 MB</div><div class="spec-label">RAM Footprint</div></div>
-      <div class="spec-cell"><div class="spec-value">60 FPS</div><div class="spec-label">Zero Copy Stream</div></div>
-      <div class="spec-cell"><div class="spec-value">3x HiDPI</div><div class="spec-label">Max Retina Supersample</div></div>
-      <div class="spec-cell"><div class="spec-value">$0</div><div class="spec-label">Free & MIT Open</div></div>
-    </section>
+    <!-- Rapid Performance Ledger -->
+    <section class="spec-ledger"><div class="spec-cell"><div class="spec-value">&lt;30 MB</div><div class="spec-label">RAM Footprint</div></div><div class="spec-cell"><div class="spec-value">60 FPS</div><div class="spec-label">Zero Copy Metal Stream</div></div><div class="spec-cell"><div class="spec-value">3x HiDPI</div><div class="spec-label">Max Retina Supersample</div></div><div class="spec-cell"><div class="spec-value">$0</div><div class="spec-label">Free & MIT Open</div></div></section>
 
-    <!-- Bento Showcase Grid -->
-    <section id="features" class="bento-section">
-      <div class="bento-header">
-        <div class="bento-tag">NATIVE CAPABILITIES</div>
-        <h2>Designed for precision and responsiveness.</h2>
-        <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto;">Engineered specifically for creators, engineers, and power users who need extra digital display space without visual artifacts.</p>
-      </div>
-      <div class="bento-grid">
-        <div class="bento-card bento-col-8"><div class="bento-tag">CORE ARCHITECTURE</div><h3>Zero Copy IOSurface Pipeline</h3><p>Captured frames move directly across GPU memory textures via ScreenCaptureKit and QuartzCore CALayers without CPU bottlenecking. The result is fluid 60fps responsiveness matching your MacBook Pro or Studio Display.</p></div>
-        <div class="bento-card bento-col-4"><div class="bento-tag">DENSITY PROFILES</div><h3>Multi Density HiDPI</h3><p>Switch seamlessly between 1x Standard (110 DPI), 2x Retina (220 DPI), and 3x Ultra HiDPI (330 DPI) with live hot reloading while preserving window coordinates.</p></div>
-        <div class="bento-card bento-col-4"><div class="bento-tag">PICTURE IN PICTURE</div><h3>Floating Stream Windows</h3><p>Mirror any virtual screen inside a lightweight floating viewer. Monitor background tasks, documentation, and simulators with zero latency.</p></div>
-        <div class="bento-card bento-col-4"><div class="bento-tag">COORDINATION</div><h3>Layout Groups</h3><p>Snapshot multi display arrangements with exact window positions into persistent groups and restore complete workspaces with one click.</p></div>
-        <div class="bento-card bento-col-4"><div class="bento-tag">FAILSAFE RESCUE</div><h3>Hardware Shortcuts</h3><p style="margin-bottom: 0.6rem;">Never get mouse cursors trapped in off-screen regions.</p><div style="display: flex; gap: 0.6rem; flex-wrap: wrap;"><div><span class="keycap">⌃⎋</span> <span style="font-size: 0.8rem; color: var(--text-secondary);">Release Cursor</span></div><div><span class="keycap">⌥⌘⌃R</span> <span style="font-size: 0.8rem; color: var(--text-secondary);">Panic Reset</span></div></div></div>
+    <!-- Real-World Workflows Showcase -->
+    <section id="features" class="workflows-section">
+      <div class="section-head"><div class="status-pill"><span class="status-dot"></span><span>WORKFLOW ACCELERATION</span></div><h2>Tailored for creative and developer workspaces.</h2><p>Whether you need extended vertical space for large codebases or a floating monitor for build logs, ZenDisp delivers pixel-perfect clarity.</p></div>
+      <div class="workflows-grid">
+        <div class="wf-card wf-col-7"><div class="wf-badge">DEVELOPER SUITE</div><h3>3:2 Coding & 9:16 Mobile Portrait</h3><p>Spawn a 3:2 productivity monitor to read extra lines of code without vertical scrolling, paired side-by-side with a 9:16 vertical screen for live mobile app previewing.</p><div class="wf-visual-box"><div class="wf-stat-row"><span class="wf-stat-label">Coding Preset</span><span class="wf-stat-value">2160 × 1440 (3:2)</span></div><div class="wf-stat-row"><span class="wf-stat-label">Mobile Emulation</span><span class="wf-stat-value">1080 × 1920 (9:16)</span></div></div></div>
+        <div class="wf-card wf-col-5"><div class="wf-badge">STREAM OVERLAY</div><h3>Floating Picture-in-Picture</h3><p>Keep secondary screens, terminal output, or reference documents in a compact, hardware-accelerated floating viewer always visible on your main workspace.</p><div class="wf-visual-box"><div class="wf-stat-row"><span class="wf-stat-label">Pipeline</span><span class="wf-stat-value">Zero-Copy IOSurface</span></div><div class="wf-stat-row"><span class="wf-stat-label">Refresh Rate</span><span class="wf-stat-value">60 FPS Hardware Sync</span></div></div></div>
+        <div class="wf-card wf-col-6"><div class="wf-badge">RETINA DENSITY</div><h3>Multi-Density Super-Sampling</h3><p>Hot-reload active displays between 1x Standard (110 DPI), 2x Retina (220 DPI), and 3x Ultra HiDPI (330 DPI) for razor-sharp typography with zero window displacement.</p><div class="wf-visual-box"><div class="wf-stat-row"><span class="wf-stat-label">1x Standard</span><span class="wf-stat-value">1920 × 1080 Backing Store</span></div><div class="wf-stat-row"><span class="wf-stat-label">2x Retina HiDPI</span><span class="wf-stat-value">3840 × 2160 Backing Store</span></div><div class="wf-stat-row"><span class="wf-stat-label">3x Ultra HiDPI</span><span class="wf-stat-value">5760 × 3240 Backing Store</span></div></div></div>
+        <div class="wf-card wf-col-6"><div class="wf-badge">PERSISTENT WORKSPACES</div><h3>Multi-Monitor Layout Groups</h3><p>Arrange multi-monitor desks with custom coordinates, snapshot them into named layout presets, and restore complete workspace groups with a single click.</p><div class="wf-visual-box"><div class="wf-stat-row"><span class="wf-stat-label">Restoration Speed</span><span class="wf-stat-value">&lt;100ms Instant Restore</span></div><div class="wf-stat-row"><span class="wf-stat-label">Storage</span><span class="wf-stat-value">Local Keychain & Defaults</span></div></div></div>
       </div>
     </section>
 
-    <!-- Final CTA -->
-    <section style="margin: 4rem 0; text-align: center; padding: 3rem 1.5rem; background: var(--glass-bg); backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); box-shadow: var(--specular), var(--card-shadow);">
-      <h2 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 0.8rem;">Upgrade Your macOS Workspace</h2>
-      <p style="color: var(--text-secondary); max-width: 580px; margin: 0 auto 2rem;">Download ZenDisp today for Apple Silicon and Intel Macs running macOS 13 or newer. Completely open source and free forever.</p>
-      <div class="hero-actions" style="margin-bottom: 0;"><a href="https://github.com/SamSeenX/ZenDisp/releases/latest/download/ZenDisp.dmg" class="btn btn-primary">Download ZenDisp v0.6.1 DMG</a><a href="/items/" class="btn btn-secondary">Explore Documentation</a></div>
+    <!-- Technical Comparison Matrix -->
+    <section class="compare-section">
+      <div class="section-head"><div class="status-pill"><span class="status-dot"></span><span>TECHNICAL SUPERIORITY</span></div><h2>How ZenDisp compares.</h2><p>Say goodbye to physical dongles and dangerous third-party kernel extensions.</p></div>
+      <div class="table-wrapper">
+        <table class="compare-table">
+          <thead><tr><th>Feature</th><th class="col-highlight">ZenDisp</th><th>Physical HDMI Plugs</th><th>Legacy Third-Party Drivers</th></tr></thead>
+          <tbody>
+            <tr><td>Native Apple Virtual Display API</td><td class="col-highlight"><span class="table-check">✓ Yes (Pure AppKit)</span></td><td><span class="table-cross">✗ Requires HDMI Port</span></td><td><span class="table-cross">✗ Custom KEXT / Network</span></td></tr>
+            <tr><td>Kernel Extensions (Security Risk)</td><td class="col-highlight"><span class="table-check">✓ Zero KEXT Needed</span></td><td><span class="table-check">✓ None</span></td><td><span class="table-cross">✗ System Integrity Disabled</span></td></tr>
+            <tr><td>Multi-Density Scaling (1x / 2x / 3x)</td><td class="col-highlight"><span class="table-check">✓ Live Hot-Reloading</span></td><td><span class="table-cross">✗ Fixed EDID Only</span></td><td><span class="table-cross">✗ Slow Window Reloads</span></td></tr>
+            <tr><td>RAM Footprint</td><td class="col-highlight"><span class="table-check">&lt;30 MB (Swift Native)</span></td><td>0 MB (Hardware only)</td><td><span class="table-cross">&gt;200 MB Background</span></td></tr>
+            <tr><td>Cost & Licensing</td><td class="col-highlight"><span class="table-check">$0 Free & MIT Open</span></td><td>$15 - $30 per plug</td><td><span class="table-cross">Paid Subscription / $20</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Shortcuts Station -->
+    <section id="shortcuts" class="shortcuts-station">
+      <div class="shortcuts-header"><h3>Failsafe Global Shortcuts</h3><p style="color: var(--text-secondary); margin: 0;">Never worry about lost mouse pointers or unrecoverable off-screen window traps.</p></div>
+      <div class="shortcuts-grid">
+        <div class="shortcut-box"><div><span class="keycap">⌃⎋</span> <span style="font-weight: 700; color: var(--text-primary);">Release Cursor</span></div><p>Warps mouse pointer immediately to the center of your primary screen if trapped.</p></div>
+        <div class="shortcut-box"><div><span class="keycap">⌥⌘⌃R</span> <span style="font-weight: 700; color: var(--accent-secondary);">Panic Reset</span></div><p>Safely tears down all virtual screens and restores default single-monitor display geometry.</p></div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+      <div class="section-head"><div class="status-pill"><span class="status-dot"></span><span>FREQUENT QUESTIONS</span></div><h2>Frequently Asked Questions</h2></div>
+      <div class="faq-grid">
+        <div class="faq-card"><h3>Does ZenDisp require physical dongles?</h3><p>No. ZenDisp uses native Apple CGVirtualDisplay APIs to generate genuine macOS <a href="/items/virtual-displays/" class="cross-ref-link" title="Explore undefined">virtual displays</a> in hardware memory without plugging in dummy adapters.</p></div>
+        <div class="faq-card"><h3>Does it work on Apple Silicon Macs?</h3><p>Yes. ZenDisp is natively compiled for both Apple Silicon (M1, M2, M3, M4) and supported Intel Macs running macOS 13 Ventura or newer.</p></div>
+        <div class="faq-card"><h3>Why does macOS ask for Screen Recording permissions?</h3><p>macOS requires Screen Recording authorization for ScreenCaptureKit to stream the virtual display frames into the floating Picture-in-Picture window at 60fps.</p></div>
+        <div class="faq-card"><h3>Is ZenDisp truly free and open source?</h3><p>Yes. ZenDisp is licensed under the MIT License with zero telemetry, zero subscriptions, and 100% transparent open source code on GitHub.</p></div>
+      </div>
+    </section>
+
+    <!-- Final High-Impact CTA -->
+    <section style="margin: 5rem 0 3rem; text-align: center; padding: 3.5rem 1.5rem; background: var(--glass-bg); backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); box-shadow: var(--specular), var(--card-shadow);">
+      <h2 style="font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; margin-bottom: 0.8rem;">Ready for Next-Gen Virtual Displays?</h2>
+      <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 2rem; font-size: 1.05rem;">Download ZenDisp today for Apple Silicon and Intel Macs running macOS 13 or newer. Completely free, open source, and lightweight.</p>
+      <div class="hero-actions" style="margin-bottom: 0;"><a href="https://github.com/SamSeenX/ZenDisp/releases/latest/download/ZenDisp.dmg" class="btn btn-download-hero">⬇ Download ZenDisp v0.6.3 DMG</a><a href="/items/" class="btn btn-secondary">Explore Documentation</a></div>
     </section>
   </main>
 
-  <div id="demo-toast" class="demo-toast"></div>
   <footer class="site-footer">
   <div class="footer-container">
     <div class="footer-brand">
