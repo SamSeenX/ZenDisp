@@ -12,6 +12,7 @@ All notable updates and milestones for ZenDisp are documented here.
 * Non-Destructive In-Place DPI Scaling: Toggling 1x, 2x Retina, and 3x Ultra scales on tiled displays updates WindowServer modes in place without ejecting displays into standalone windows.
 * Streamlined HUD Overlay: Added quick keybind reference for `⌃⎋` (Release Cursor), integrated top-right close button, 10-second automatic fade timeout, and corner-hover gesture to re-summon the HUD.
 * Expanded Studio Canvas: Increased default studio workspace dimensions to 1152px wide for comfortable reading and natural mouse movement.
+* Enhanced Landing Page Accessibility: Upgraded color contrast tokens for full WCAG AA compliance, underlined inline reference links, and corrected footer heading hierarchy to ensure a 100 accessibility score.
 
 ## [0.6.3] - 2026-11-28
 ### Added

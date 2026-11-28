@@ -37,11 +37,11 @@
 
 .compare-table th.col-highlight {
   color: var(--accent);
-  background: rgba(34, 197, 94, 0.08);
+  background: rgba(15, 118, 110, 0.08);
 }
 
 .compare-table td.col-highlight {
-  background: rgba(34, 197, 94, 0.04);
+  background: rgba(15, 118, 110, 0.04);
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -56,8 +56,12 @@
 }
 
 .table-cross {
-  color: #ef4444;
+  color: #dc2626;
   font-weight: 700;
+}
+
+[data-theme="dark"] .table-cross {
+  color: #f87171;
 }
 
 @media (max-width: 640px) {

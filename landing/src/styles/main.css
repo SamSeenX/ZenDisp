@@ -36,6 +36,11 @@ a {
   transition: color var(--transition-fast);
 }
 
+p a, .prose a, .cross-ref-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 a:hover {
   color: var(--accent-hover);
 }
