@@ -28,7 +28,7 @@ public final class StreamWindowManager {
     }
 
     public func splitActiveTiledScreen(orientation: TileSplitOrientation) -> Bool {
-        if let tc = tiledController {
+        if let tc = tiledController, tc.window?.isVisible == true {
             return tc.splitTile(orientation: orientation)
         }
         // If a standard window is open, convert it into Tiled Studio on the fly
@@ -38,6 +38,20 @@ public final class StreamWindowManager {
             windows.removeValue(forKey: dID)
             let tc = TiledWindowController(initialDisplayID: dID, preset: preset)
             tc.window?.setFrame(savedFrame, display: true)
+            tiledController = tc
+            return tc.splitTile(orientation: orientation)
+        }
+        // If an active virtual display exists without an open window:
+        if let dID = VirtualDisplayManager.shared.activeDisplayIDs.first,
+           let preset = VirtualDisplayManager.shared.preset(for: dID) {
+            let tc = TiledWindowController(initialDisplayID: dID, preset: preset)
+            tiledController = tc
+            return tc.splitTile(orientation: orientation)
+        }
+        // If no virtual display exists, create a default display and immediately split it
+        let defaultPreset = DisplayPreset.default1080p
+        if let dID = VirtualDisplayManager.shared.createSilentDisplay(preset: defaultPreset) {
+            let tc = TiledWindowController(initialDisplayID: dID, preset: defaultPreset)
             tiledController = tc
             return tc.splitTile(orientation: orientation)
         }

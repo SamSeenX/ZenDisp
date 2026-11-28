@@ -52,10 +52,14 @@ public final class TileNode {
     }
 
     public func allLeafDisplays() -> [CGDirectDisplayID] {
-        if isLeaf, let d = displayID { return [d] }
-        var list: [CGDirectDisplayID] = []
-        if let f = firstChild { list.append(contentsOf: f.allLeafDisplays()) }
-        if let s = secondChild { list.append(contentsOf: s.allLeafDisplays()) }
+        return allLeafNodes().compactMap { $0.displayID }
+    }
+
+    public func allLeafNodes() -> [TileNode] {
+        if isLeaf { return [self] }
+        var list: [TileNode] = []
+        if let f = firstChild { list.append(contentsOf: f.allLeafNodes()) }
+        if let s = secondChild { list.append(contentsOf: s.allLeafNodes()) }
         return list
     }
 

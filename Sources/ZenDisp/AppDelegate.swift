@@ -85,18 +85,19 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
                 return true
             }
         }
+        let isCtrlOpt = flags.contains(.control) && flags.contains(.option) && !flags.contains(.command)
         // Split Tile Vertical: Control + Option + V (default keyCode 9)
-        if flags == [.control, .option] && key == TileKeybindSettings.splitVerticalKeyCode {
+        if isCtrlOpt && key == TileKeybindSettings.splitVerticalKeyCode {
             DispatchQueue.main.async { _ = StreamWindowManager.shared.splitActiveTiledScreen(orientation: .vertical) }
             return true
         }
         // Split Tile Horizontal: Control + Option + H (default keyCode 4)
-        if flags == [.control, .option] && key == TileKeybindSettings.splitHorizontalKeyCode {
+        if isCtrlOpt && key == TileKeybindSettings.splitHorizontalKeyCode {
             DispatchQueue.main.async { _ = StreamWindowManager.shared.splitActiveTiledScreen(orientation: .horizontal) }
             return true
         }
-        // Close Active Tile: Control + Option + Delete/Backspace (keyCode 51) or W
-        if flags == [.control, .option] && (key == 51 || key == TileKeybindSettings.closeTileKeyCode) {
+        // Close Active Tile: Control + Option + Delete/Backspace (keyCode 51)
+        if isCtrlOpt && (key == 51 || key == TileKeybindSettings.closeTileKeyCode) {
             DispatchQueue.main.async { StreamWindowManager.shared.closeActiveTile() }
             return true
         }
