@@ -5,6 +5,10 @@
 @import './cards.css';
 @import './showcase.css';
 @import './prose.css';
+@import './hero-showcase.css';
+@import './popover.css';
+@import './preview.css';
+@import './bento.css';
 
 * {
   box-sizing: border-box;

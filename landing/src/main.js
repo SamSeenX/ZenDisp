@@ -1,4 +1,5 @@
 import { themeManager } from './core/theme-manager.js';
+import { initHeroPlayground } from './core/hero-playground.js';
 
 function initMobileMenu() {
   const menuBtn = document.getElementById('mobile-menu-btn');
@@ -32,7 +33,7 @@ function initCopyButtons() {
       await navigator.clipboard.writeText(text);
       const originalText = copyBtn.innerText;
       copyBtn.innerText = 'Copied!';
-      copyBtn.style.color = '#38bdf8';
+      copyBtn.style.color = '#22c55e';
       setTimeout(() => {
         copyBtn.innerText = originalText;
         copyBtn.style.color = '';
@@ -48,4 +49,5 @@ document.addEventListener('DOMContentLoaded', () => {
   themeManager.init();
   initMobileMenu();
   initCopyButtons();
+  initHeroPlayground();
 });
