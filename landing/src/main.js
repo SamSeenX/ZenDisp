@@ -32,7 +32,7 @@ function initCopyButtons() {
       await navigator.clipboard.writeText(text);
       const originalText = copyBtn.innerText;
       copyBtn.innerText = 'Copied!';
-      copyBtn.style.color = '#22c55e';
+      copyBtn.style.color = 'var(--accent)';
       setTimeout(() => {
         copyBtn.innerText = originalText;
         copyBtn.style.color = '';
