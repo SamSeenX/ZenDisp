@@ -48,6 +48,17 @@ public final class CursorRouter {
         isLockedToVirtual = false
     }
 
+    /// Warps the cursor directly to the center of a specified virtual display.
+    public func warpToCenter(of displayID: CGDirectDisplayID) {
+        let b = CGDisplayBounds(displayID)
+        guard b.width > 0, b.height > 0 else { return }
+        lastHostPosition = currentHostCursorPosition()
+        virtualDisplayID = displayID
+        CGAssociateMouseAndMouseCursorPosition(1)
+        CGWarpMouseCursorPosition(CGPoint(x: b.midX, y: b.midY))
+        isLockedToVirtual = true
+    }
+
     // MARK: - Coordinate Mapping
 
     public func mapToVirtualGlobal(local: CGPoint, viewSize: CGSize, displayID: CGDirectDisplayID) -> CGPoint? {

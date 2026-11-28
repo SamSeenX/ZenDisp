@@ -3,7 +3,9 @@ import Cocoa
 public final class StreamWindowController: NSWindowController, NSWindowDelegate {
     public let displayID: CGDirectDisplayID
     private let streamView: StreamView
+    private let hudOverlay: StreamHUDOverlayView
     private let storageKey: String
+    private var trackingTimer: Timer?
     
     public init(displayID: CGDirectDisplayID, title: String, width: UInt = 1920, height: UInt = 1080, index: Int, storageKey: String = "") {
         self.displayID = displayID
@@ -33,19 +35,58 @@ public final class StreamWindowController: NSWindowController, NSWindowDelegate 
         window.minSize = NSSize(width: max(w * 0.4, 240), height: max(h * 0.4, 180))
         
         self.streamView = StreamView(frame: NSRect(x: 0, y: 0, width: initialRect.width, height: initialRect.height))
+        self.hudOverlay = StreamHUDOverlayView(frame: .zero)
         super.init(window: window)
         window.delegate = self
-        window.contentView = streamView
-        
+        setupContentView()
         window.makeKeyAndOrderFront(nil)
         streamView.startCapture(displayID: displayID) { _ in }
+        startCursorTracking()
     }
     
     public required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
+
+    private func setupContentView() {
+        guard let win = window else { return }
+        let root = NSView(frame: win.contentView?.bounds ?? .zero)
+        root.autoresizingMask = [.width, .height]
+        streamView.frame = root.bounds
+        streamView.autoresizingMask = [.width, .height]
+        root.addSubview(streamView)
+
+        hudOverlay.translatesAutoresizingMaskIntoConstraints = false
+        root.addSubview(hudOverlay)
+        NSLayoutConstraint.activate([
+            hudOverlay.trailingAnchor.constraint(equalTo: root.trailingAnchor, constant: -16),
+            hudOverlay.bottomAnchor.constraint(equalTo: root.bottomAnchor, constant: -16),
+            hudOverlay.widthAnchor.constraint(lessThanOrEqualToConstant: 240)
+        ])
+        win.contentView = root
+    }
+
+    private func startCursorTracking() {
+        trackingTimer?.invalidate()
+        trackingTimer = Timer.scheduledTimer(withTimeInterval: 0.35, repeats: true) { [weak self] _ in
+            self?.checkCursorState()
+        }
+    }
+
+    private func checkCursorState() {
+        guard let win = window, win.isVisible else { return }
+        let bounds = CGDisplayBounds(displayID)
+        let p = NSEvent.mouseLocation
+        let screenH = NSScreen.main?.frame.height ?? 768
+        let flippedCursor = CGPoint(x: p.x, y: screenH - p.y)
+        let isOutside = !bounds.contains(flippedCursor)
+        let isFS = win.styleMask.contains(.fullScreen)
+        let total = VirtualDisplayManager.shared.activeCount
+        hudOverlay.updateState(isFullScreen: isFS, isCursorOutside: isOutside, totalVirtualScreens: total)
+    }
     
     public func closeStream() {
+        trackingTimer?.invalidate()
         streamView.stopCapture()
         window?.orderOut(nil)
     }
@@ -53,7 +94,20 @@ public final class StreamWindowController: NSWindowController, NSWindowDelegate 
     public func toggleFullScreen() {
         window?.toggleFullScreen(nil)
     }
+
+    public func dismissHUD() {
+        hudOverlay.dismiss()
+    }
     
+    public func windowDidEnterFullScreen(_ notification: Notification) {
+        hudOverlay.startFullScreenAutoFade(seconds: 8.0)
+    }
+
+    public func windowDidExitFullScreen(_ notification: Notification) {
+        hudOverlay.resetDismissal()
+        checkCursorState()
+    }
+
     public func windowDidMove(_ notification: Notification) {
         if let win = window, !storageKey.isEmpty {
             WindowStateManager.shared.saveFrame(win.frame, for: storageKey)
@@ -67,57 +121,8 @@ public final class StreamWindowController: NSWindowController, NSWindowDelegate 
     }
     
     public func windowWillClose(_ notification: Notification) {
+        trackingTimer?.invalidate()
         streamView.stopCapture()
         VirtualDisplayManager.shared.teardownDisplay(id: displayID)
-    }
-}
-
-public final class StreamWindowManager {
-    public static let shared = StreamWindowManager()
-    private var windows: [CGDirectDisplayID: StreamWindowController] = [:]
-    
-    private init() {}
-    
-    public var hasWindows: Bool { !windows.isEmpty }
-    public var windowCount: Int { windows.count }
-    
-    public func openWindow(for displayID: CGDirectDisplayID, title: String, width: UInt = 1920, height: UInt = 1080, storageKey: String = "") {
-        if let existing = windows[displayID] {
-            existing.window?.makeKeyAndOrderFront(nil)
-            return
-        }
-        let controller = StreamWindowController(
-            displayID: displayID,
-            title: title,
-            width: width,
-            height: height,
-            index: windows.count,
-            storageKey: storageKey
-        )
-        windows[displayID] = controller
-    }
-    
-    public func closeWindow(for displayID: CGDirectDisplayID) {
-        windows[displayID]?.closeStream()
-        windows.removeValue(forKey: displayID)
-    }
-    
-    public func window(for displayID: CGDirectDisplayID) -> NSWindow? {
-        return windows[displayID]?.window
-    }
-    
-    public func closeAllWindows() {
-        for (_, controller) in windows {
-            controller.closeStream()
-        }
-        windows.removeAll()
-    }
-    
-    public func toggleFullScreen(for displayID: CGDirectDisplayID? = nil) {
-        if let id = displayID, let controller = windows[id] {
-            controller.toggleFullScreen()
-        } else {
-            windows.values.first?.toggleFullScreen()
-        }
     }
 }
