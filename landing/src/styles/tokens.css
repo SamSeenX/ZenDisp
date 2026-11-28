@@ -8,7 +8,7 @@
   --bg-surface: #ffffff;
   --text-primary: #090d16;
   --text-secondary: #334155;
-  --text-muted: #64748b;
+  --text-muted: #475569;
   --border-color: #e2e8f0;
   --border-subtle: rgba(0, 0, 0, 0.06);
 
@@ -17,14 +17,14 @@
   --glass-blur: blur(20px);
   --specular: 0 1px 0 rgba(255, 255, 255, 0.8) inset;
 
-  --accent: #0d9488;
-  --accent-hover: #0f766e;
-  --accent-light: rgba(13, 148, 136, 0.08);
-  --accent-glow: rgba(13, 148, 136, 0.22);
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-light: rgba(15, 118, 110, 0.08);
+  --accent-glow: rgba(15, 118, 110, 0.22);
 
-  --accent-secondary: #ea580c;
-  --accent-secondary-hover: #c2410c;
-  --accent-secondary-light: rgba(234, 88, 12, 0.08);
+  --accent-secondary: #c2410c;
+  --accent-secondary-hover: #9a3412;
+  --accent-secondary-light: rgba(194, 65, 12, 0.08);
 
   --keycap-bg: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
   --keycap-border: #cbd5e1;
@@ -45,7 +45,7 @@
   --bg-surface: #10151f;
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --text-muted: #94a3b8;
   --border-color: #1a2230;
   --border-subtle: rgba(255, 255, 255, 0.06);
 
@@ -59,9 +59,9 @@
   --accent-light: rgba(20, 184, 166, 0.12);
   --accent-glow: rgba(20, 184, 166, 0.28);
 
-  --accent-secondary: #f97316;
-  --accent-secondary-hover: #fb923c;
-  --accent-secondary-light: rgba(249, 115, 22, 0.14);
+  --accent-secondary: #fb923c;
+  --accent-secondary-hover: #fdba74;
+  --accent-secondary-light: rgba(251, 146, 60, 0.14);
 
   --keycap-bg: linear-gradient(180deg, #1e2638 0%, #111724 100%);
   --keycap-border: #283347;

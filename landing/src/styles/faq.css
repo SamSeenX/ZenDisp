@@ -61,9 +61,9 @@
 
 .shortcut-box {
   padding: 1.25rem;
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--bg-secondary);
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-color);
 }
 
 .shortcut-box p {
