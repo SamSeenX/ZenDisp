@@ -2,6 +2,15 @@
 
 All notable updates and milestones for ZenDisp are documented here.
 
+## [0.6.3] - 2026-11-28
+### Added
+* Built native StreamHUDOverlayView providing a frosted glass instruction overlay anchored to the bottom-right corner of each virtual display stream window.
+* Added live global cursor tracking via CGEvent location to detect when the mouse pointer leaves a virtual display's bounds.
+* Implemented per-screen targeted cursor warp shortcuts (Control + Option + 1 for Screen 1, Control + Option + 2 for Screen 2, up to 9 displays).
+* Added automatic full-screen HUD discovery banner with a smooth 8-second auto-fade timer.
+* Added Escape (⎋) shortcut to instantly exit full-screen mode and Option + D to dismiss instruction overlays.
+* Updated Preferences Navigation & Shortcuts documentation tab with all new warp and overlay keybindings.
+
 ## [0.6.2] - 2026-11-28
 ### Added
 * Redesigned landing page UI/UX into a pro-tier macOS software showcase with deep OLED canvas and specular glass styling.
