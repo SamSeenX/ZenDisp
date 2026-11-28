@@ -124,7 +124,11 @@
 <p>Traditional virtual monitor utilities often inject third-party display drivers or emulate network displays. This causes visual stutter, noticeable input latency, and high CPU usage.</p>
 <p>ZenDisp adopts a lightweight approach built directly on Apple frameworks:</p>
 <p>1. <strong>Native CGVirtualDisplay API</strong>: Creates system recognized virtual displays directly in macOS Display Settings.<br>2. <strong>ScreenCaptureKit Pipeline</strong>: Captures display frames with ultra low overhead.<br>3. <strong>Zero Copy IOSurface</strong>: Frame buffers stream straight into GPU memory using QuartzCore CALayers without intermediate CPU buffer copies.<br>4. <strong>Hardware Synchronized 60fps</strong>: Smooth rendering matching your primary display refresh rate.</p>
-<p>``<code>swift<br>// Direct virtual display descriptor initialization<br>let desc = CGVirtualDisplayDescriptor()<br>desc.name = "ZenDisp 1920x1080 (16:9)"<br>desc.maxPixelsWide = 1920<br>desc.maxPixelsHigh = 1080<br></code>``</p>
+<pre><code>// Direct virtual display descriptor initialization
+let desc = CGVirtualDisplayDescriptor()
+desc.name = "ZenDisp 1920x1080 (16:9)"
+desc.maxPixelsWide = 1920
+desc.maxPixelsHigh = 1080</code></pre>
 <h2>Picture in Picture Floating Preview</h2>
 <p>Every spawned display can be mirrored or viewed inside a floating Picture in Picture stream window. You can keep secondary apps, logs, terminal sessions, or reference documentation visible in a compact corner on your primary desktop.</p>
       <p style="margin-top: 2rem;"><a href="/items/" class="btn btn-secondary">&larr; Back to Documentation</a></p>
