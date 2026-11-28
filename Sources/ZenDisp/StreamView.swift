@@ -120,6 +120,7 @@ public final class StreamView: NSView, SCStreamOutput, SCStreamDelegate {
         CATransaction.setDisableActions(true)
         renderLayer.contents = ioSurface
         CATransaction.commit()
+        BroadcastServer.shared.pushFrame(imageBuffer)
     }
 
     public func stream(_ stream: SCStream, didStopWithError error: Error) {
