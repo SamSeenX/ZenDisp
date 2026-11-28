@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
   <defs>
     <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#22c55e"/>
-      <stop offset="100%" stop-color="#16a34a"/>
+      <stop offset="0%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#0d9488"/>
     </linearGradient>
   </defs>
   <!-- App Icon Background -->
@@ -10,12 +10,12 @@
   <rect x="2" y="2" width="96" height="96" rx="20" fill="none" stroke="#1c232e" stroke-width="2"/>
   
   <!-- Outer Display Monitor -->
-  <rect x="16" y="18" width="68" height="46" rx="6" fill="#0e131a" stroke="#22c55e" stroke-width="2.5"/>
+  <rect x="16" y="18" width="68" height="46" rx="6" fill="#0e131a" stroke="#14b8a6" stroke-width="2.5"/>
   <!-- Inner Virtual Screen -->
   <rect x="22" y="24" width="56" height="34" rx="3" fill="url(#screenGrad)" opacity="0.9"/>
   <!-- Stand & Base -->
   <path d="M44 64 L56 64 L58 74 L42 74 Z" fill="#1c232e"/>
-  <rect x="34" y="74" width="32" height="4" rx="2" fill="#22c55e"/>
+  <rect x="34" y="74" width="32" height="4" rx="2" fill="#14b8a6"/>
   <!-- Active Indicator -->
   <circle cx="70" cy="28" r="3" fill="#ffffff"/>
 </svg>
