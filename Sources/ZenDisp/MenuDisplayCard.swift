@@ -17,24 +17,24 @@ final class ActiveDisplayCard: NSView {
     private func setupUI() {
         wantsLayer = true
         layer?.cornerRadius = 8
-        layer?.backgroundColor = NSColor(white: 0.18, alpha: 0.85).cgColor
+        layer?.backgroundColor = ThemeManager.cardBackground.cgColor
         layer?.borderWidth = 1.0
-        layer?.borderColor = NSColor(white: 0.30, alpha: 0.50).cgColor
+        layer?.borderColor = ThemeManager.cardBorder.cgColor
         
         let icon = NSImageView(frame: NSRect(x: 10, y: 10, width: 20, height: 20))
         icon.image = NSImage(systemSymbolName: "display", accessibilityDescription: nil)
-        icon.contentTintColor = NSColor(red: 0.44, green: 0.78, blue: 1.0, alpha: 1.0)
+        icon.contentTintColor = ThemeManager.headerBlue
         addSubview(icon)
         
         let title = NSTextField(labelWithString: preset.name)
         title.font = NSFont.systemFont(ofSize: 12, weight: .bold)
-        title.textColor = .white
+        title.textColor = ThemeManager.labelColor
         title.frame = NSRect(x: 34, y: 8, width: bounds.width - 90, height: 16)
         addSubview(title)
         
         let sub = NSTextField(labelWithString: "\(preset.width) × \(preset.height) • \(preset.aspectLabel)")
         sub.font = NSFont.systemFont(ofSize: 10, weight: .medium)
-        sub.textColor = NSColor(white: 0.75, alpha: 1.0)
+        sub.textColor = ThemeManager.secondaryLabelColor
         sub.frame = NSRect(x: 34, y: 26, width: bounds.width - 90, height: 14)
         addSubview(sub)
         

@@ -15,7 +15,7 @@ public final class NavigationTabView: NSView {
     private func setupUI() {
         let sectionHeader = NSTextField(labelWithString: "CURSOR NAVIGATION & HOTKEYS")
         sectionHeader.font = NSFont.systemFont(ofSize: 11, weight: .bold)
-        sectionHeader.textColor = NSColor(red: 0.44, green: 0.78, blue: 1.0, alpha: 1.0)
+        sectionHeader.textColor = ThemeManager.headerBlue
         sectionHeader.frame = NSRect(x: 10, y: 4, width: 350, height: 20)
         addSubview(sectionHeader)
         
@@ -77,36 +77,36 @@ public final class NavigationTabView: NSView {
         card.wantsLayer = true
         card.layer?.cornerRadius = 10
         card.layer?.borderWidth = 1.0
-        card.layer?.borderColor = NSColor(white: 0.32, alpha: 0.65).cgColor
-        card.layer?.backgroundColor = NSColor(white: 0.16, alpha: 0.92).cgColor
+        card.layer?.borderColor = ThemeManager.cardBorder.cgColor
+        card.layer?.backgroundColor = ThemeManager.cardBackground.cgColor
         
         let icon = NSImageView(frame: NSRect(x: 16, y: 22, width: 26, height: 26))
         icon.image = NSImage(systemSymbolName: iconName, accessibilityDescription: nil)
-        icon.contentTintColor = NSColor(red: 0.44, green: 0.78, blue: 1.0, alpha: 1.0)
+        icon.contentTintColor = ThemeManager.headerBlue
         card.addSubview(icon)
         
         let t = NSTextField(labelWithString: title)
         t.font = NSFont.systemFont(ofSize: 14, weight: .bold)
-        t.textColor = .white
+        t.textColor = ThemeManager.labelColor
         t.frame = NSRect(x: 52, y: 12, width: 280, height: 22)
         card.addSubview(t)
         
         let s = NSTextField(labelWithString: sub)
         s.font = NSFont.systemFont(ofSize: 11, weight: .medium)
-        s.textColor = NSColor(white: 0.85, alpha: 1.0)
+        s.textColor = ThemeManager.secondaryLabelColor
         s.frame = NSRect(x: 52, y: 36, width: 280, height: 22)
         card.addSubview(s)
         
         let bBox = NSView(frame: NSRect(x: 335, y: 18, width: 172, height: 36))
         bBox.wantsLayer = true
         bBox.layer?.cornerRadius = 6
-        bBox.layer?.backgroundColor = NSColor(white: 0.10, alpha: 0.85).cgColor
+        bBox.layer?.backgroundColor = ThemeManager.cardBackground.cgColor
         bBox.layer?.borderWidth = 1.0
-        bBox.layer?.borderColor = NSColor(white: 0.30, alpha: 0.70).cgColor
+        bBox.layer?.borderColor = ThemeManager.cardBorder.cgColor
         
         let bLabel = NSTextField(labelWithString: badge)
         bLabel.font = NSFont.monospacedSystemFont(ofSize: 11, weight: .bold)
-        bLabel.textColor = NSColor(red: 0.44, green: 0.78, blue: 1.0, alpha: 1.0)
+        bLabel.textColor = ThemeManager.accentColor
         bLabel.alignment = .center
         bLabel.frame = NSRect(x: 0, y: 8, width: 172, height: 20)
         bBox.addSubview(bLabel)
