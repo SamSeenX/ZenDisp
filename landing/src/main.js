@@ -22,25 +22,27 @@ function initMobileMenu() {
 }
 
 function initCopyButtons() {
-  const copyBtn = document.getElementById('copy-cmd-btn');
-  const codeEl = document.getElementById('copy-cmd-text');
-  if (!copyBtn || !codeEl) return;
+  document.querySelectorAll('.copy-btn').forEach((copyBtn) => {
+    const targetId = copyBtn.getAttribute('data-target') || 'copy-cmd-text';
+    const codeEl = document.getElementById(targetId);
+    if (!codeEl) return;
 
-  copyBtn.addEventListener('click', async () => {
-    const text = codeEl.innerText.trim();
-    try {
-      await navigator.clipboard.writeText(text);
-      const originalText = copyBtn.innerText;
-      copyBtn.innerText = 'Copied!';
-      copyBtn.style.color = 'var(--accent)';
-      setTimeout(() => {
-        copyBtn.innerText = originalText;
-        copyBtn.style.color = '';
-      }, 2000);
-    } catch {
-      copyBtn.innerText = 'Copied!';
-      setTimeout(() => { copyBtn.innerText = 'Copy'; }, 2000);
-    }
+    copyBtn.addEventListener('click', async () => {
+      const text = codeEl.innerText.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+        const originalText = copyBtn.innerText;
+        copyBtn.innerText = 'Copied!';
+        copyBtn.style.color = 'var(--accent)';
+        setTimeout(() => {
+          copyBtn.innerText = originalText;
+          copyBtn.style.color = '';
+        }, 2000);
+      } catch {
+        copyBtn.innerText = 'Copied!';
+        setTimeout(() => { copyBtn.innerText = 'Copy'; }, 2000);
+      }
+    });
   });
 }
 
