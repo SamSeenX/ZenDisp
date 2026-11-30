@@ -30,17 +30,46 @@
 
 ## Download and Installation
 
-### 1. Download Precompiled DMG
-Download the ready-to-run disk image directly from the Releases page:
+### Option 1: Homebrew (Recommended)
 
-**[Download Latest ZenDisp.dmg](https://github.com/SamSeenX/ZenDisp/releases/latest)**
+Install directly via the official SamSeen tap in one command:
 
-### 2. Install to Applications
-1. Open `ZenDisp.dmg`.
-2. Drag **ZenDisp.app** into your **Applications** folder.
-3. Launch ZenDisp from your Applications folder or Spotlight (`⌘Space`).
+```bash
+brew install --cask SamSeenX/apps/zendisp
+```
 
-### 3. Permissions Setup
+To update in the future:
+
+```bash
+brew upgrade --cask zendisp
+```
+
+---
+
+### Option 2: Manual DMG Download
+
+1. Download **[Latest ZenDisp.dmg](https://github.com/SamSeenX/ZenDisp/releases/latest)**.
+2. Open `ZenDisp.dmg` and drag **ZenDisp.app** into your **Applications** folder.
+3. Launch ZenDisp from Applications or Spotlight (`⌘Space`).
+
+#### Resolving macOS Gatekeeper ("Apple could not verify...")
+
+Because ZenDisp is a free open-source tool built with ad-hoc signing rather than an annual $99 Apple Developer subscription, macOS Sequoia and Sonoma will flag browser downloads on first launch:
+
+1. Open **System Settings** on your Mac.
+2. Navigate to **Privacy & Security** and scroll down to the **Security** section.
+3. You will see: *"ZenDisp was blocked from use because it is not from an identified developer."*
+4. Click **Open Anyway**, authenticate with Touch ID or your Mac password, and launch the app.
+
+Alternatively, remove the quarantine flag instantly in Terminal:
+
+```bash
+xattr -cr /Applications/ZenDisp.app
+```
+
+---
+
+### Permissions Setup
 On initial launch, macOS will request:
 * **Screen Recording:** Required by Apple ScreenCaptureKit to stream virtual displays into floating PiP windows.
 

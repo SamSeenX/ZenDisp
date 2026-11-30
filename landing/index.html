@@ -75,8 +75,12 @@
           <a href="https://github.com/SamSeenX/ZenDisp" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><span>GitHub Source ↗</span></a>
         </div>
         <div class="terminal-card">
-          <div class="terminal-header"><span>DIRECT RELEASE BINARY</span><span class="terminal-prompt-tag">CURL</span></div>
-          <div class="terminal-body"><div class="terminal-code"><span class="terminal-prompt-symbol">$</span><span id="copy-cmd-text">curl -LO https://github.com/SamSeenX/ZenDisp/releases/latest/download/ZenDisp.dmg</span></div><button id="copy-cmd-btn" class="copy-btn" aria-label="Copy download command">Copy</button></div>
+          <div class="terminal-header"><span>PACKAGE MANAGER</span><span class="terminal-prompt-tag">HOMEBREW</span></div>
+          <div class="terminal-body"><div class="terminal-code"><span class="terminal-prompt-symbol">$</span><span id="copy-cmd-text">brew install --cask SamSeenX/apps/zendisp</span></div><button id="copy-cmd-btn" class="copy-btn" data-target="copy-cmd-text" aria-label="Copy Homebrew install command">Copy</button></div>
+        </div>
+        <div class="gatekeeper-tip">
+          <span class="gatekeeper-tip-icon">💡</span>
+          <span><strong>Manual DMG download?</strong> If macOS Sequoia displays <em>"Apple could not verify..."</em>, open <strong>System Settings &gt; Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>, or install via Homebrew above.</span>
         </div>
         <div class="hero-badges-row">
           <div class="hero-chip"><span class="hero-chip-icon">⚡</span><span>Zero Kernel Extensions</span></div>
@@ -136,6 +140,8 @@
         <div class="faq-card"><h3>Does it work on Apple Silicon Macs?</h3><p>Yes. ZenDisp is natively compiled for both Apple Silicon (M1, M2, M3, M4) and supported Intel Macs running macOS 13 Ventura or newer.</p></div>
         <div class="faq-card"><h3>Why does macOS ask for Screen Recording permissions?</h3><p>macOS requires Screen Recording authorization for ScreenCaptureKit to stream the virtual display frames into the floating Picture-in-Picture window at 60fps.</p></div>
         <div class="faq-card"><h3>Is ZenDisp truly free and open source?</h3><p>Yes. ZenDisp is licensed under the MIT License with zero telemetry, zero subscriptions, and 100% transparent open source code on GitHub.</p></div>
+        <div class="faq-card"><h3>How do I bypass "Apple could not verify malware" on macOS Sequoia?</h3><p>ZenDisp is open source software with ad-hoc signing rather than an annual $99 Apple Developer subscription. Open <strong>System Settings &gt; Privacy &amp; Security</strong>, scroll to Security, and click <strong>Open Anyway</strong>. Alternatively, install via Homebrew or run <code>xattr -cr /Applications/ZenDisp.app</code> in Terminal.</p></div>
+        <div class="faq-card"><h3>Can I install ZenDisp via Homebrew?</h3><p>Yes. Run <code>brew install --cask SamSeenX/apps/zendisp</code> in your terminal. Homebrew automatically downloads the release, places ZenDisp into Applications, and manages upgrades.</p></div>
       </div>
     </section>
 
