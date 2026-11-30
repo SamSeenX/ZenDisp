@@ -32,10 +32,10 @@
 
 ### Option 1: Homebrew (Recommended)
 
-Install directly via the official SamSeen tap in one command:
+Install directly via the official SamSeen tap in one command (automatically clears macOS quarantine attributes):
 
 ```bash
-brew install SamSeenX/apps/zendisp
+brew install SamSeenX/apps/zendisp && xattr -cr /Applications/ZenDisp.app
 ```
 
 To update in the future:
