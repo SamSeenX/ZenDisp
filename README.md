@@ -35,13 +35,13 @@
 Install directly via the official SamSeen tap in one command:
 
 ```bash
-brew install --cask SamSeenX/apps/zendisp
+brew install SamSeenX/apps/zendisp
 ```
 
 To update in the future:
 
 ```bash
-brew upgrade --cask zendisp
+brew upgrade zendisp
 ```
 
 ---

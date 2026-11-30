@@ -13,7 +13,7 @@ All notable updates and milestones for ZenDisp are documented here.
 * Streamlined HUD Overlay: Added quick keybind reference for `⌃⎋` (Release Cursor), integrated top-right close button, 10-second automatic fade timeout, and corner-hover gesture to re-summon the HUD.
 * Expanded Studio Canvas: Increased default studio workspace dimensions to 1152px wide for comfortable reading and natural mouse movement.
 * Enhanced Landing Page Accessibility: Upgraded color contrast tokens for full WCAG AA compliance, underlined inline reference links, and corrected footer heading hierarchy to ensure a 100 accessibility score.
-* Homebrew Cask and Gatekeeper Resolution Guide: Added official Homebrew Cask distribution (`brew install --cask SamSeenX/apps/zendisp`) and added clear guidance for bypassing the macOS Sequoia unverified developer dialog.
+* Homebrew Cask and Gatekeeper Resolution Guide: Added official Homebrew Cask distribution (`brew install SamSeenX/apps/zendisp`) and added clear guidance for bypassing the macOS Sequoia unverified developer dialog.
 
 ## [0.6.3] - 2026-11-28
 ### Added
