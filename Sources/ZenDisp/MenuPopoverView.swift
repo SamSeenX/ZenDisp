@@ -48,6 +48,10 @@ public final class MenuPopoverView: NSVisualEffectView {
         }
         contentStack.addArrangedSubview(makeHeader())
         
+        if !PermissionPromptController.shared.isPermissionGranted {
+            contentStack.addArrangedSubview(PermissionBannerCard())
+        }
+
         let activeList = VirtualDisplayManager.shared.activeDisplaysList()
         contentStack.addArrangedSubview(makeSectionHeader(activeList.isEmpty ? "NO ACTIVE DISPLAYS" : "ACTIVE DISPLAYS (\(activeList.count))"))
         
@@ -91,13 +95,14 @@ public final class MenuPopoverView: NSVisualEffectView {
         
         let title = NSTextField(labelWithString: "ZenDisp Control")
         title.font = NSFont.systemFont(ofSize: 13, weight: .bold)
-        title.textColor = .white
+        title.textColor = ThemeManager.labelColor
         title.frame = NSRect(x: 0, y: 2, width: 200, height: 22)
         bar.addSubview(title)
         
         let gear = NSButton(image: NSImage(systemSymbolName: "gearshape.fill", accessibilityDescription: "Preferences")!, target: self, action: #selector(openPreferences))
         gear.bezelStyle = .inline
         gear.isBordered = false
+        gear.contentTintColor = ThemeManager.secondaryLabelColor
         gear.frame = NSRect(x: 292, y: 2, width: 24, height: 22)
         bar.addSubview(gear)
         return bar
@@ -106,7 +111,7 @@ public final class MenuPopoverView: NSVisualEffectView {
     private func makeSectionHeader(_ title: String) -> NSTextField {
         let lbl = NSTextField(labelWithString: title)
         lbl.font = NSFont.systemFont(ofSize: 10, weight: .bold)
-        lbl.textColor = NSColor(red: 0.44, green: 0.78, blue: 1.0, alpha: 1.0)
+        lbl.textColor = ThemeManager.headerBlue
         lbl.widthAnchor.constraint(equalToConstant: 316).isActive = true
         return lbl
     }

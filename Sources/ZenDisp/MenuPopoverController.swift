@@ -57,8 +57,9 @@ public final class MenuPopoverController: NSObject, NSPopoverDelegate {
     private func updatePopoverSize() {
         let activeCount = VirtualDisplayManager.shared.activeCount
         let groupCount = PresetManager.shared.splitTemplates.count
-        let h = 210 + CGFloat(activeCount * 84) + CGFloat(groupCount * 42)
-        let finalH = min(max(h, 300), 540)
+        let permExtra: CGFloat = PermissionPromptController.shared.isPermissionGranted ? 0 : 66
+        let h = 210 + permExtra + CGFloat(activeCount * 84) + CGFloat(groupCount * 42)
+        let finalH = min(max(h, 300), 560)
         popover.contentSize = NSSize(width: 340, height: finalH)
     }
     

@@ -39,12 +39,6 @@ public final class SettingsWindowController: NSWindowController {
         visualEffect.state = .active
         win.contentView = visualEffect
         
-        let tint = NSView(frame: visualEffect.bounds)
-        tint.autoresizingMask = [.width, .height]
-        tint.wantsLayer = true
-        tint.layer?.backgroundColor = NSColor(red: 0.08, green: 0.10, blue: 0.14, alpha: 0.88).cgColor
-        visualEffect.addSubview(tint)
-        
         let header = NSView(frame: NSRect(x: 20, y: 460, width: 540, height: 50))
         let iconView = NSImageView(frame: NSRect(x: 6, y: 10, width: 32, height: 32))
         iconView.image = NSImage(named: "AppIcon") ?? NSImage(systemSymbolName: "display.2", accessibilityDescription: nil)
@@ -52,15 +46,26 @@ public final class SettingsWindowController: NSWindowController {
         
         let titleLabel = NSTextField(labelWithString: "ZenDisp")
         titleLabel.font = NSFont.systemFont(ofSize: 15, weight: .bold)
-        titleLabel.textColor = .white
+        titleLabel.textColor = ThemeManager.labelColor
         titleLabel.frame = NSRect(x: 46, y: 24, width: 140, height: 20)
         header.addSubview(titleLabel)
         
         let subLabel = NSTextField(labelWithString: "Virtual Displays & PiP Studio")
         subLabel.font = NSFont.systemFont(ofSize: 11, weight: .medium)
-        subLabel.textColor = NSColor(white: 0.82, alpha: 1.0)
-        subLabel.frame = NSRect(x: 46, y: 6, width: 200, height: 16)
+        subLabel.textColor = ThemeManager.secondaryLabelColor
+        subLabel.frame = NSRect(x: 46, y: 6, width: 170, height: 16)
         header.addSubview(subLabel)
+
+        let themeSeg = NSSegmentedControl(
+            labels: ["Auto", "Light", "Dark"],
+            trackingMode: .selectOne,
+            target: self,
+            action: #selector(themeChanged(_:))
+        )
+        themeSeg.selectedSegment = ThemeManager.shared.currentMode == .system ? 0 : (ThemeManager.shared.currentMode == .light ? 1 : 2)
+        themeSeg.segmentStyle = .texturedRounded
+        themeSeg.frame = NSRect(x: 220, y: 12, width: 130, height: 26)
+        header.addSubview(themeSeg)
         
         segmentedControl = NSSegmentedControl(
             labels: ["Displays", "Layouts", "Navigation"],
@@ -71,7 +76,7 @@ public final class SettingsWindowController: NSWindowController {
         segmentedControl.selectedSegment = 0
         segmentedControl.segmentStyle = .texturedRounded
         segmentedControl.focusRingType = .none
-        segmentedControl.frame = NSRect(x: 290, y: 12, width: 240, height: 26)
+        segmentedControl.frame = NSRect(x: 360, y: 12, width: 175, height: 26)
         header.addSubview(segmentedControl)
         visualEffect.addSubview(header)
         
@@ -86,6 +91,17 @@ public final class SettingsWindowController: NSWindowController {
         containerView.addSubview(displaysView)
     }
     
+    @objc private func themeChanged(_ sender: NSSegmentedControl) {
+        switch sender.selectedSegment {
+        case 1:
+            ThemeManager.shared.currentMode = .light
+        case 2:
+            ThemeManager.shared.currentMode = .dark
+        default:
+            ThemeManager.shared.currentMode = .system
+        }
+    }
+
     @objc private func tabChanged(_ sender: NSSegmentedControl) {
         containerView.subviews.forEach { $0.removeFromSuperview() }
         switch sender.selectedSegment {

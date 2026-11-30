@@ -27,26 +27,26 @@ final class PresetRowCard: NSView {
         wantsLayer = true
         layer?.cornerRadius = 10
         layer?.borderWidth = 1.0
-        layer?.borderColor = NSColor(white: 0.32, alpha: 0.65).cgColor
-        layer?.backgroundColor = NSColor(white: 0.16, alpha: 0.92).cgColor
+        layer?.borderColor = ThemeManager.cardBorder.cgColor
+        layer?.backgroundColor = ThemeManager.cardBackground.cgColor
         
         heightAnchor.constraint(equalToConstant: 64).isActive = true
         widthAnchor.constraint(equalToConstant: 505).isActive = true
         
         let icon = NSImageView(frame: NSRect(x: 14, y: 19, width: 26, height: 26))
         icon.image = NSImage(systemSymbolName: "display", accessibilityDescription: nil)
-        icon.contentTintColor = NSColor(red: 0.44, green: 0.78, blue: 1.0, alpha: 1.0)
+        icon.contentTintColor = ThemeManager.headerBlue
         addSubview(icon)
         
         let title = NSTextField(labelWithString: preset.name)
         title.font = NSFont.systemFont(ofSize: 13, weight: .bold)
-        title.textColor = .white
+        title.textColor = ThemeManager.labelColor
         title.frame = NSRect(x: 46, y: 11, width: 220, height: 22)
         addSubview(title)
         
         let specs = NSTextField(labelWithString: "\(preset.width) × \(preset.height) • \(preset.aspectLabel)")
         specs.font = NSFont.systemFont(ofSize: 10, weight: .medium)
-        specs.textColor = NSColor(white: 0.85, alpha: 1.0)
+        specs.textColor = ThemeManager.secondaryLabelColor
         specs.frame = NSRect(x: 46, y: 34, width: 220, height: 18)
         addSubview(specs)
         
