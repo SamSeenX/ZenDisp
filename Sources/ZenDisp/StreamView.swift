@@ -8,6 +8,7 @@ public final class StreamView: NSView, SCStreamOutput, SCStreamDelegate {
     private var isStreaming = false
     private let renderLayer = CALayer()
     private var targetDisplayID: CGDirectDisplayID?
+    private var noticeView: StreamPermissionNoticeView?
 
     public override var isFlipped: Bool { true }
     public override var acceptsFirstResponder: Bool { true }
@@ -29,13 +30,36 @@ public final class StreamView: NSView, SCStreamOutput, SCStreamDelegate {
         layer = renderLayer
     }
 
+    private func showNotice() {
+        guard noticeView == nil else { return }
+        let notice = StreamPermissionNoticeView()
+        addSubview(notice)
+        NSLayoutConstraint.activate([
+            notice.centerXAnchor.constraint(equalTo: centerXAnchor),
+            notice.centerYAnchor.constraint(equalTo: centerYAnchor)
+        ])
+        noticeView = notice
+    }
+
+    private func hideNotice() {
+        noticeView?.removeFromSuperview()
+        noticeView = nil
+    }
+
     public func startCapture(displayID: CGDirectDisplayID, completion: @escaping (Bool) -> Void) {
         stopCapture()
         targetDisplayID = displayID
 
+        if !PermissionPromptController.shared.isPermissionGranted {
+            showNotice()
+        }
+
         SCShareableContent.getExcludingDesktopWindows(false, onScreenWindowsOnly: true) { [weak self] content, error in
             guard let self, let content, error == nil else {
-                DispatchQueue.main.async { completion(false) }
+                DispatchQueue.main.async {
+                    self?.showNotice()
+                    completion(false)
+                }
                 return
             }
             guard let disp = content.displays.first(where: { $0.displayID == displayID }) else {
@@ -56,16 +80,21 @@ public final class StreamView: NSView, SCStreamOutput, SCStreamDelegate {
                 s.startCapture { err in
                     DispatchQueue.main.async {
                         if err == nil {
+                            self.hideNotice()
                             self.stream = s
                             self.isStreaming = true
                             completion(true)
                         } else {
+                            self.showNotice()
                             completion(false)
                         }
                     }
                 }
             } catch {
-                DispatchQueue.main.async { completion(false) }
+                DispatchQueue.main.async {
+                    self.showNotice()
+                    completion(false)
+                }
             }
         }
     }

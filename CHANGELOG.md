@@ -2,6 +2,14 @@
 
 All notable updates and milestones for ZenDisp are documented here.
 
+## [0.8.0] - 2026-11-30
+### Added
+* Adaptive System Light and Dark Mode Theming: Built a unified ThemeManager supporting automatic system appearance synchronization and manual Light or Dark mode overrides, persisting user preference in UserDefaults.
+* Theme Selector in Settings: Added a segmented theme selector (Auto, Light, Dark) in the General Preferences tab with real-time dynamic styling across all windows, popovers, cards, and input fields.
+* Screen Recording Permission Onboarding: Created a dedicated floating setup window (PermissionPromptController) triggered on first launch or when permission is missing, providing step-by-step guidance and deep linking directly to macOS Privacy & Security settings.
+* In-Stream Permission Fallback Notice: Replaced the silent black screen caused by Apple ScreenCaptureKit security restrictions with an informative interactive notice and quick settings button in StreamView.
+* Control Center Permission Banner Card: Added an alert banner card to the top of the menu bar popover when Screen Recording permission is missing, guiding users to grant access and restart ZenDisp.
+
 ## [0.7.0] - 2026-11-29
 ### Added
 * Recursive Single-Window Tiled Virtual Displays: Split any active virtual monitor vertically (`⌃⌥V`) or horizontally (`⌃⌥H`) into independent virtual displays hosted within a single unified window.

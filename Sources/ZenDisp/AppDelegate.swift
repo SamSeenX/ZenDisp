@@ -8,9 +8,13 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
     private var localMonitor: Any?
     
     public func applicationDidFinishLaunching(_ notification: Notification) {
+        ThemeManager.shared.applyTheme()
         setupStatusItem()
         setupPanicHotkey()
         GlobalHotkeyManager.shared.start()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            PermissionPromptController.shared.showPromptIfNeeded()
+        }
     }
 
     public func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {

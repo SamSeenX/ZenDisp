@@ -27,7 +27,7 @@ public final class DisplaysTabView: NSView {
     private func setupUI() {
         let sectionHeader = NSTextField(labelWithString: "PRESET RESOLUTIONS")
         sectionHeader.font = NSFont.systemFont(ofSize: 11, weight: .bold)
-        sectionHeader.textColor = NSColor(red: 0.44, green: 0.78, blue: 1.0, alpha: 1.0)
+        sectionHeader.textColor = ThemeManager.headerBlue
         sectionHeader.frame = NSRect(x: 10, y: 4, width: 250, height: 20)
         addSubview(sectionHeader)
         
@@ -58,18 +58,18 @@ public final class DisplaysTabView: NSView {
         card.wantsLayer = true
         card.layer?.cornerRadius = 10
         card.layer?.borderWidth = 1.0
-        card.layer?.borderColor = NSColor(white: 0.32, alpha: 0.65).cgColor
-        card.layer?.backgroundColor = NSColor(white: 0.16, alpha: 0.92).cgColor
+        card.layer?.borderColor = ThemeManager.cardBorder.cgColor
+        card.layer?.backgroundColor = ThemeManager.cardBackground.cgColor
         
         let boxTitle = NSTextField(labelWithString: "ADD CUSTOM RESOLUTION")
         boxTitle.font = NSFont.systemFont(ofSize: 11, weight: .bold)
-        boxTitle.textColor = NSColor(red: 0.44, green: 0.78, blue: 1.0, alpha: 1.0)
+        boxTitle.textColor = ThemeManager.headerBlue
         boxTitle.frame = NSRect(x: 14, y: 12, width: 250, height: 20)
         card.addSubview(boxTitle)
         
         let lblW = NSTextField(labelWithString: "Width:")
         lblW.frame = NSRect(x: 14, y: 46, width: 45, height: 20)
-        lblW.textColor = .white
+        lblW.textColor = ThemeManager.labelColor
         lblW.font = NSFont.systemFont(ofSize: 12)
         card.addSubview(lblW)
         widthField = NSTextField(frame: NSRect(x: 62, y: 43, width: 70, height: 24))
@@ -78,7 +78,7 @@ public final class DisplaysTabView: NSView {
         
         let lblH = NSTextField(labelWithString: "Height:")
         lblH.frame = NSRect(x: 145, y: 46, width: 48, height: 20)
-        lblH.textColor = .white
+        lblH.textColor = ThemeManager.labelColor
         lblH.font = NSFont.systemFont(ofSize: 12)
         card.addSubview(lblH)
         heightField = NSTextField(frame: NSRect(x: 198, y: 43, width: 70, height: 24))
@@ -87,7 +87,7 @@ public final class DisplaysTabView: NSView {
         
         let lblN = NSTextField(labelWithString: "Label:")
         lblN.frame = NSRect(x: 282, y: 46, width: 42, height: 20)
-        lblN.textColor = .white
+        lblN.textColor = ThemeManager.labelColor
         lblN.font = NSFont.systemFont(ofSize: 12)
         card.addSubview(lblN)
         nameField = NSTextField(frame: NSRect(x: 328, y: 43, width: 178, height: 24))
@@ -111,7 +111,7 @@ public final class DisplaysTabView: NSView {
     private func setupFooter() {
         statusLabel = NSTextField(labelWithString: "Active Displays: 0")
         statusLabel.font = NSFont.systemFont(ofSize: 12, weight: .semibold)
-        statusLabel.textColor = .white
+        statusLabel.textColor = ThemeManager.labelColor
         statusLabel.frame = NSRect(x: 14, y: 402, width: 250, height: 22)
         addSubview(statusLabel)
         
