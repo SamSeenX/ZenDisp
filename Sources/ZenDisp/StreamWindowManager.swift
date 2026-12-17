@@ -117,4 +117,10 @@ public final class StreamWindowManager {
             controller.dismissHUD()
         }
     }
+
+    public func setAlwaysOnTop(_ enabled: Bool) {
+        let level: NSWindow.Level = enabled ? .floating : .normal
+        windows.values.forEach { $0.window?.level = level }
+        tiledController?.window?.level = level
+    }
 }

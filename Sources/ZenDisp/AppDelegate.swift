@@ -21,6 +21,12 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         SettingsWindowController.shared.showWindow()
         return true
     }
+
+    public func applicationDidBecomeActive(_ notification: Notification) {
+        if PermissionPromptController.shared.isPermissionGranted {
+            StreamWindowManager.shared.setAlwaysOnTop(true)
+        }
+    }
     
     private func setupStatusItem() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)

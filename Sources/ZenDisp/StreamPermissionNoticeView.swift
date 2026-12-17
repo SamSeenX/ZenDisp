@@ -61,6 +61,6 @@ final class StreamPermissionNoticeView: NSView {
     }
 
     @objc private func openSettings() {
-        PermissionPromptController.shared.showPromptIfNeeded(force: true)
+        PermissionPromptController.shared.openSecuritySettings()
     }
 }

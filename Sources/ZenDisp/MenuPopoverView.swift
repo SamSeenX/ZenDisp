@@ -47,10 +47,7 @@ public final class MenuPopoverView: NSVisualEffectView {
             v.removeFromSuperview()
         }
         contentStack.addArrangedSubview(makeHeader())
-        
-        if !PermissionPromptController.shared.isPermissionGranted {
-            contentStack.addArrangedSubview(PermissionBannerCard())
-        }
+        contentStack.addArrangedSubview(PermissionBannerCard(granted: PermissionPromptController.shared.isPermissionGranted))
 
         let activeList = VirtualDisplayManager.shared.activeDisplaysList()
         contentStack.addArrangedSubview(makeSectionHeader(activeList.isEmpty ? "NO ACTIVE DISPLAYS" : "ACTIVE DISPLAYS (\(activeList.count))"))
