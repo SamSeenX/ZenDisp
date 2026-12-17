@@ -2,49 +2,53 @@ import Cocoa
 
 final class PermissionBannerCard: NSView {
     override var isFlipped: Bool { true }
+    private let granted: Bool
 
-    override init(frame frameRect: NSRect) {
-        super.init(frame: NSRect(x: 0, y: 0, width: 316, height: 60))
+    init(granted: Bool) {
+        self.granted = granted
+        super.init(frame: NSRect(x: 0, y: 0, width: 316, height: 36))
         setupUI()
     }
 
     required init?(coder: NSCoder) { fatalError() }
 
     private func setupUI() {
+        let accent: NSColor = granted ? .systemGreen : ThemeManager.warningAmber
         wantsLayer = true
         layer?.cornerRadius = 8
         layer?.borderWidth = 1.0
-        layer?.borderColor = ThemeManager.warningAmber.withAlphaComponent(0.6).cgColor
-        layer?.backgroundColor = ThemeManager.warningAmber.withAlphaComponent(0.12).cgColor
+        layer?.borderColor = accent.withAlphaComponent(granted ? 0.45 : 0.65).cgColor
+        layer?.backgroundColor = accent.withAlphaComponent(0.10).cgColor
 
         widthAnchor.constraint(equalToConstant: 316).isActive = true
-        heightAnchor.constraint(equalToConstant: 60).isActive = true
+        heightAnchor.constraint(equalToConstant: 36).isActive = true
 
-        let icon = NSImageView(frame: NSRect(x: 10, y: 19, width: 22, height: 22))
-        icon.image = NSImage(systemSymbolName: "exclamationmark.triangle.fill", accessibilityDescription: nil)
-        icon.contentTintColor = ThemeManager.warningAmber
-        addSubview(icon)
+        let led = NSView(frame: NSRect(x: 12, y: 13, width: 10, height: 10))
+        led.wantsLayer = true
+        led.layer?.cornerRadius = 5
+        led.layer?.backgroundColor = accent.cgColor
+        led.layer?.shadowColor = accent.cgColor
+        led.layer?.shadowOffset = .zero
+        led.layer?.shadowRadius = 4
+        led.layer?.shadowOpacity = 0.85
+        addSubview(led)
 
-        let title = NSTextField(labelWithString: "Permission Required")
-        title.font = NSFont.systemFont(ofSize: 12, weight: .bold)
+        let title = NSTextField(labelWithString: "Access Permission")
+        title.font = NSFont.systemFont(ofSize: 11.5, weight: .semibold)
         title.textColor = ThemeManager.labelColor
-        title.frame = NSRect(x: 38, y: 11, width: 180, height: 18)
+        title.frame = NSRect(x: 30, y: 9, width: 196, height: 18)
         addSubview(title)
 
-        let sub = NSTextField(labelWithString: "Enable Screen Recording")
-        sub.font = NSFont.systemFont(ofSize: 10, weight: .regular)
-        sub.textColor = ThemeManager.secondaryLabelColor
-        sub.frame = NSRect(x: 38, y: 31, width: 180, height: 16)
-        addSubview(sub)
-
-        let btn = NSButton(title: "Fix", target: self, action: #selector(fixClicked))
-        btn.bezelStyle = .rounded
-        btn.font = NSFont.systemFont(ofSize: 11, weight: .semibold)
-        btn.frame = NSRect(x: 236, y: 15, width: 70, height: 28)
-        addSubview(btn)
+        if !granted {
+            let btn = NSButton(title: "Fix", target: self, action: #selector(fixClicked))
+            btn.bezelStyle = .rounded
+            btn.font = NSFont.systemFont(ofSize: 11, weight: .semibold)
+            btn.frame = NSRect(x: 244, y: 6, width: 62, height: 24)
+            addSubview(btn)
+        }
     }
 
     @objc private func fixClicked() {
-        PermissionPromptController.shared.showPromptIfNeeded(force: true)
+        PermissionPromptController.shared.openSecuritySettings()
     }
 }

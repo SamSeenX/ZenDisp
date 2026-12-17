@@ -20,7 +20,6 @@ public final class SettingsWindowController: NSWindowController {
         win.titleVisibility = .hidden
         win.isMovableByWindowBackground = true
         win.isReleasedWhenClosed = false
-        win.appearance = NSAppearance(named: .darkAqua)
         win.level = NSWindow.Level(Int(CGWindowLevelForKey(.floatingWindow)) + 1)
         super.init(window: win)
         setupVisualShell()
@@ -34,7 +33,7 @@ public final class SettingsWindowController: NSWindowController {
         guard let win = window else { return }
         let visualEffect = NSVisualEffectView(frame: win.contentView?.bounds ?? .zero)
         visualEffect.autoresizingMask = [.width, .height]
-        visualEffect.material = .hudWindow
+        visualEffect.material = .windowBackground
         visualEffect.blendingMode = .behindWindow
         visualEffect.state = .active
         win.contentView = visualEffect
@@ -64,7 +63,7 @@ public final class SettingsWindowController: NSWindowController {
         )
         themeSeg.selectedSegment = ThemeManager.shared.currentMode == .system ? 0 : (ThemeManager.shared.currentMode == .light ? 1 : 2)
         themeSeg.segmentStyle = .texturedRounded
-        themeSeg.frame = NSRect(x: 220, y: 12, width: 130, height: 26)
+        themeSeg.frame = NSRect(x: 214, y: 12, width: 118, height: 26)
         header.addSubview(themeSeg)
         
         segmentedControl = NSSegmentedControl(
@@ -76,7 +75,7 @@ public final class SettingsWindowController: NSWindowController {
         segmentedControl.selectedSegment = 0
         segmentedControl.segmentStyle = .texturedRounded
         segmentedControl.focusRingType = .none
-        segmentedControl.frame = NSRect(x: 360, y: 12, width: 175, height: 26)
+        segmentedControl.frame = NSRect(x: 338, y: 12, width: 202, height: 26)
         header.addSubview(segmentedControl)
         visualEffect.addSubview(header)
         

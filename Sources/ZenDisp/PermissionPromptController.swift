@@ -9,14 +9,24 @@ public final class PermissionPromptController: NSObject {
     }
 
     public func openSecuritySettings() {
-        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture") {
-            NSWorkspace.shared.open(url)
+        StreamWindowManager.shared.setAlwaysOnTop(false)
+        promptWindow?.level = .normal
+        _ = CGRequestScreenCaptureAccess()
+        let urls = [
+            "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_ScreenCapture",
+            "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture"
+        ]
+        for raw in urls {
+            if let url = URL(string: raw), NSWorkspace.shared.open(url) {
+                return
+            }
         }
     }
 
     public func showPromptIfNeeded(force: Bool = false) {
         if isPermissionGranted && !force { return }
         if promptWindow != nil {
+            promptWindow?.level = NSWindow.Level(Int(CGWindowLevelForKey(.floatingWindow)) + 1)
             promptWindow?.makeKeyAndOrderFront(nil)
             NSApp.activate(ignoringOtherApps: true)
             return
@@ -29,10 +39,10 @@ public final class PermissionPromptController: NSObject {
         win.title = "ZenDisp Setup"
         win.center()
         win.isReleasedWhenClosed = false
-        win.level = .floating
+        win.level = NSWindow.Level(Int(CGWindowLevelForKey(.floatingWindow)) + 1)
 
         let visualEffect = NSVisualEffectView(frame: rect)
-        visualEffect.material = .hudWindow
+        visualEffect.material = .windowBackground
         visualEffect.blendingMode = .behindWindow
         visualEffect.state = .active
         win.contentView = visualEffect

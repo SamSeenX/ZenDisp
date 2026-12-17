@@ -2,6 +2,12 @@
 
 All notable updates and milestones for ZenDisp are documented here.
 
+## [0.8.1] - 2026-12-17
+### Fixed
+* Access Permission LED Indicator: Added an always-visible glowing LED status card in the Control Center popover showing green Access Permission when granted and amber Access Permission with a Fix button when missing.
+* System Settings Window Layering: Temporarily lowers always-on-top virtual screen windows to normal level when opening Privacy & Security settings, restoring floating level once ZenDisp regains focus with permission granted.
+* Light Mode Window Appearance: Removed hardcoded dark appearance and hudWindow material overrides in Settings and Setup windows so Auto, Light, and Dark themes render accurately without tab truncation.
+
 ## [0.8.0] - 2026-11-30
 ### Added
 * Adaptive System Light and Dark Mode Theming: Built a unified ThemeManager supporting automatic system appearance synchronization and manual Light or Dark mode overrides, persisting user preference in UserDefaults.
